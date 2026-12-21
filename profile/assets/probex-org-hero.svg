@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">ProbeX Embedded — Open-Source High-Speed USB Debug Platform</title>
+  <desc id="hero-desc">One high-speed USB debug probe for Arm, RISC-V, WCH, FPGAs, SPI NOR and AI-native MCP debugging.</desc>
+  <defs>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#06101c"/>
+      <stop offset="55%" stop-color="#0a1b2e"/>
+      <stop offset="100%" stop-color="#0d2238"/>
+    </linearGradient>
+    <radialGradient id="glow-cyan" cx="0.72" cy="0.48" r="0.42">
+      <stop offset="0%" stop-color="#38f2cf" stop-opacity="0.18"/>
+      <stop offset="60%" stop-color="#38bdf8" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#06101c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-violet" cx="0.18" cy="0.2" r="0.35">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#06101c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hub-border" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38f2cf"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#94a3b8" stroke-opacity="0.055" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1200" height="320" rx="16" fill="url(#bg-grad)"/>
+  <rect width="1200" height="320" rx="16" fill="url(#grid)"/>
+  <rect width="1200" height="320" rx="16" fill="url(#glow-cyan)"/>
+  <rect width="1200" height="320" rx="16" fill="url(#glow-violet)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="318.5" rx="15.5" fill="none" stroke="#24405c" stroke-width="1.5"/>
+
+  <!-- Subtle PCB trace accents -->
+  <g fill="none" stroke="#38f2cf" stroke-opacity="0.12" stroke-width="1.5">
+    <path d="M 0 286 H 110 L 132 264 H 280"/>
+    <circle cx="280" cy="264" r="3" fill="#38f2cf" fill-opacity="0.22"/>
+    <path d="M 620 0 V 36 L 642 58 H 720"/>
+    <circle cx="720" cy="58" r="3" fill="#38f2cf" fill-opacity="0.22"/>
+  </g>
+
+  <!-- Left: Brand & Value Proposition -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <!-- Top Pill -->
+    <rect x="44" y="34" width="372" height="26" rx="13" fill="#38f2cf" fill-opacity="0.1" stroke="#38f2cf" stroke-opacity="0.35" stroke-width="1"/>
+    <circle cx="60" cy="47" r="4" fill="#38f2cf"/>
+    <text x="72" y="51" fill="#7ffae3" font-size="11" font-weight="700" letter-spacing="1.1">OPEN-SOURCE EMBEDDED DEBUG ECOSYSTEM</text>
+
+    <!-- Brand Wordmark -->
+    <text x="42" y="136" fill="#f8fafc" font-size="74" font-weight="800" letter-spacing="-2.5">Probe<tspan fill="#38f2cf">X</tspan></text>
+    <text x="326" y="136" fill="#94a3b8" font-size="29" font-weight="600" letter-spacing="-0.5">Embedded</text>
+
+    <!-- Tagline -->
+    <text x="44" y="174" fill="#cbd5e1" font-size="17.5" font-weight="600">One High-Speed USB Probe for Your Entire Bench</text>
+    <text x="44" y="199" fill="#8ea4be" font-size="12.5">Open USB V2.0 · Portable Firmware · Host Suite · AI ELF Workbench</text>
+
+    <!-- 4 KPI Pills -->
+    <g transform="translate(44, 230)">
+      <!-- KPI 1 -->
+      <rect x="0" y="0" width="126" height="52" rx="10" fill="#0f2338" stroke="#234261" stroke-width="1"/>
+      <text x="12" y="23" fill="#38f2cf" font-size="15.5" font-weight="800">3.48 MB/s</text>
+      <text x="12" y="40" fill="#8ea4be" font-size="10">Raw JTAG · 30 MHz</text>
+
+      <!-- KPI 2 -->
+      <rect x="134" y="0" width="132" height="52" rx="10" fill="#0f2338" stroke="#234261" stroke-width="1"/>
+      <text x="146" y="23" fill="#60a5fa" font-size="15.5" font-weight="800">381k /s</text>
+      <text x="146" y="40" fill="#8ea4be" font-size="10">Live Memory Capture</text>
+
+      <!-- KPI 3 -->
+      <rect x="274" y="0" width="126" height="52" rx="10" fill="#0f2338" stroke="#234261" stroke-width="1"/>
+      <text x="286" y="23" fill="#fbbf24" font-size="15.5" font-weight="800">6 Transports</text>
+      <text x="286" y="40" fill="#8ea4be" font-size="10">Arm · RISC-V · WCH</text>
+
+      <!-- KPI 4 -->
+      <rect x="408" y="0" width="126" height="52" rx="10" fill="#0f2338" stroke="#3b3668" stroke-width="1"/>
+      <text x="420" y="23" fill="#c084fc" font-size="15.5" font-weight="800">MCP Native</text>
+      <text x="420" y="40" fill="#8ea4be" font-size="10">AI + Human Safety</text>
+    </g>
+  </g>
+
+  <!-- Right: Signal Flow Architecture Graphic -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <!-- Left Host Nodes -->
+    <g>
+      <rect x="600" y="42" width="196" height="44" rx="10" fill="#132940" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.2"/>
+      <text x="698" y="61" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">ProbeX Insight</text>
+      <text x="698" y="76" text-anchor="middle" fill="#7dd3fc" font-size="10">ELF · SignalWave · RTOS</text>
+
+      <rect x="600" y="102" width="196" height="44" rx="10" fill="#132940" stroke="#60a5fa" stroke-opacity="0.55" stroke-width="1.2"/>
+      <text x="698" y="121" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">Host Suite</text>
+      <text x="698" y="136" text-anchor="middle" fill="#93c5fd" font-size="10">Desktop · CLI · GDB · probexd</text>
+
+      <rect x="600" y="162" width="196" height="44" rx="10" fill="#1b1c3a" stroke="#a78bfa" stroke-opacity="0.65" stroke-width="1.2"/>
+      <text x="698" y="181" text-anchor="middle" fill="#ede9fe" font-size="13" font-weight="700">AI Agents (MCP)</text>
+      <text x="698" y="196" text-anchor="middle" fill="#c4b5fd" font-size="10">Claude · Cursor · Codex</text>
+
+      <rect x="600" y="222" width="196" height="44" rx="10" fill="#132940" stroke="#64748b" stroke-opacity="0.65" stroke-width="1.2"/>
+      <text x="698" y="241" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">Open Ecosystem</text>
+      <text x="698" y="256" text-anchor="middle" fill="#94a3b8" font-size="9">OpenOCD · probe-rs · openFPGALoader</text>
+    </g>
+
+    <!-- Connector Lines: Left -> Hub -->
+    <g fill="none" stroke-width="2" stroke-linecap="round">
+      <path d="M 796 64 H 806 V 138 H 816" stroke="#38bdf8" stroke-opacity="0.65"/>
+      <path d="M 796 124 H 806 V 148 H 816" stroke="#60a5fa" stroke-opacity="0.65"/>
+      <path d="M 796 184 H 806 V 162 H 816" stroke="#a78bfa" stroke-opacity="0.7"/>
+      <path d="M 796 244 H 806 V 172 H 816" stroke="#64748b" stroke-opacity="0.65"/>
+    </g>
+
+    <!-- Center Hub: ProbeX USB V2.0 -->
+    <g>
+      <rect x="816" y="100" width="136" height="110" rx="16" fill="#0b2c38" stroke="url(#hub-border)" stroke-width="2"/>
+      <rect x="824" y="108" width="120" height="22" rx="6" fill="#38f2cf" fill-opacity="0.14"/>
+      <text x="884" y="123" text-anchor="middle" fill="#38f2cf" font-size="10.5" font-weight="800" letter-spacing="1">USB V2.0 CORE</text>
+      <text x="884" y="156" text-anchor="middle" fill="#f8fafc" font-size="22" font-weight="800">Probe<tspan fill="#38f2cf">X</tspan></text>
+      <text x="884" y="177" text-anchor="middle" fill="#94a3b8" font-size="11">Debug Firmware Hub</text>
+      <text x="884" y="194" text-anchor="middle" fill="#5eead4" font-size="9.5" font-weight="600">Primitives · Tunnels · Batch</text>
+    </g>
+
+    <!-- Connector Lines: Hub -> Targets -->
+    <g fill="none" stroke-width="2" stroke-linecap="round">
+      <path d="M 952 134 H 974 V 58 H 996" stroke="#38f2cf" stroke-opacity="0.75"/>
+      <path d="M 952 146 H 974 V 116 H 996" stroke="#38bdf8" stroke-opacity="0.75"/>
+      <path d="M 952 158 H 974 V 174 H 996" stroke="#fbbf24" stroke-opacity="0.75"/>
+      <path d="M 952 170 H 974 V 232 H 996" stroke="#fb7185" stroke-opacity="0.75"/>
+      <circle cx="974" cy="155" r="4" fill="#38f2cf"/>
+    </g>
+
+    <!-- Right Target Nodes -->
+    <g>
+      <rect x="996" y="36" width="164" height="44" rx="10" fill="#0d2a2f" stroke="#38f2cf" stroke-opacity="0.55" stroke-width="1.2"/>
+      <text x="1078" y="55" text-anchor="middle" fill="#ccfbf1" font-size="13" font-weight="700">Arm &amp; RISC-V</text>
+      <text x="1078" y="70" text-anchor="middle" fill="#5eead4" font-size="10.5">SWD · JTAG · cJTAG</text>
+
+      <rect x="996" y="94" width="164" height="44" rx="10" fill="#0f253d" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.2"/>
+      <text x="1078" y="113" text-anchor="middle" fill="#e0f2fe" font-size="13" font-weight="700">WCH QingKe</text>
+      <text x="1078" y="128" text-anchor="middle" fill="#7dd3fc" font-size="10.5">SDI · RVSWD Switch</text>
+
+      <rect x="996" y="152" width="164" height="44" rx="10" fill="#2a2212" stroke="#fbbf24" stroke-opacity="0.55" stroke-width="1.2"/>
+      <text x="1078" y="171" text-anchor="middle" fill="#fef3c7" font-size="13" font-weight="700">FPGA &amp; SPI NOR</text>
+      <text x="1078" y="186" text-anchor="middle" fill="#fcd34d" font-size="10.5">Bitstream · XVC · Flash</text>
+
+      <rect x="996" y="210" width="164" height="44" rx="10" fill="#2b1623" stroke="#fb7185" stroke-opacity="0.55" stroke-width="1.2"/>
+      <text x="1078" y="229" text-anchor="middle" fill="#ffe4e6" font-size="13" font-weight="700">RTT · UART · GPIO</text>
+      <text x="1078" y="244" text-anchor="middle" fill="#fda4af" font-size="10.5">Live Logs &amp; Fixtures</text>
+    </g>
+  </g>
+</svg>
