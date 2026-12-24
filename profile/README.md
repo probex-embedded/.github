@@ -1,3 +1,5 @@
+[English](README.en.md) | **简体中文**
+
 ![ProbeX Embedded — One Open Debug Probe over USB, Ethernet and Wi-Fi](https://raw.githubusercontent.com/probex-embedded/.github/main/profile/assets/probex-org-hero.svg)
 
 <h2 align="center">USB、网口、Wi-Fi 三路接入，统一你的整个嵌入式实验台</h2>
@@ -19,7 +21,7 @@
   <a href="https://github.com/probex-embedded/probex-host-tools/releases"><b>下载上位机套件</b></a> ·
   <a href="https://github.com/probex-embedded/probex-firmware/releases"><b>下载探针固件</b></a> ·
   <a href="https://github.com/probex-embedded/probex-insight"><b>体验 ProbeX Insight</b></a> ·
-  <a href="#english"><b>English</b></a>
+  <a href="README.en.md"><b>English</b></a>
 </p>
 
 ---
@@ -108,67 +110,3 @@ probex-cli --probe tcp://192.168.10.8:7799 probe-info
 - [**OpenOCD**](https://github.com/probex-embedded/openocd) — 接入现有 GDB 工作流调试 Arm、RISC-V 与 WCH 目标
 - [**probe-rs**](https://github.com/probex-embedded/probe-rs) — 在 Rust 嵌入式工具链中原生识别并使用 ProbeX 探针
 - [**openFPGALoader**](https://github.com/probex-embedded/openFPGALoader) — 通过高速 JTAG 加载多厂商 FPGA 位流、烧录 SPI NOR 或对接 Vivado XVC
-
----
-
-<h2 id="english">English</h2>
-
-**One open debug probe over USB, Ethernet or Wi-Fi—for your entire embedded bench.**
-
-ProbeX unifies Arm, RISC-V, WCH, FPGA, SPI NOR, and peripheral debugging over a single open ProbeX V2.0 protocol—combining portable probe firmware for USB, Ethernet and Wi-Fi, a cross-platform host suite, and a modern ELF debugging workbench with **AI-native MCP debugging** built in.
-
-- **Three Access Paths: USB, Ethernet & Wi-Fi**: Connect over a USB cable, a network cable or Wi-Fi to the same ProbeX V2.0 command engine—USB on HSLink Pro / akaLink Lite / HPM53xx EVK / ProbeX OB, Ethernet on the HPM5E00EVK, and Wi-Fi on the ESP32-C6. On the target side, all paths cover Arm, RISC-V, WCH debugging plus standalone SPI NOR, multi-vendor FPGAs, and RTT/UART/GPIO peripherals (see the protocol matrix below).
-- **Firmware-Native Debug Primitives**: Offload hot debug sequences into the probe—`STOP_SNAPSHOT` / `WAIT_STOP_SNAPSHOT` capture registers and stack context in one exchange (**584 µs** for 16 RISC-V registers, **1.66 ms** on Arm SWD), while `DM_READV`, `DM_WALK`, and packed OScan1 windows slash step, watch, and AI-context latency.
-- **Measured Speed & Live Capture**: Up to **3.48 MB/s** raw JTAG scan, **2.32 MB/s** Arm SWD, **1.85 MB/s** RISC-V JTAG, **2.01 MB/s** SEGGER RTT, and **381k samples/s** non-intrusive live memory capture without halting the CPU (**49,536 sets/s** across 4 discontiguous RISC-V regions).
-- **AI-Native with Human-in-the-Loop Safety**: Connect Claude Code, Cursor, Codex, or Antigravity via `probex-mcp` (29 safety-annotated tools) or ProbeX Insight's built-in MCP server, with shared lease management (`probexd`) and foreground human approval & emergency stop for high-risk actions.
-- **Modern Workbench & Zero Lock-In**: Use the portable host bundle and **ProbeX Insight**, or stay in your favorite IDE via GDB RSP and our upstream **OpenOCD**, **probe-rs**, and **openFPGALoader** branches.
-
-### Three Access Paths, One ProbeX V2.0 Protocol
-
-| Path | Reference Hardware | How to Connect | Notes |
-| --- | --- | --- | --- |
-| **USB** | HSLink Pro · akaLink Lite · HPM53xx EVK · ProbeX OB | USB device port, ProbeX V2.0 vendor bulk | Plug and play; highest measured throughput; firmware maintenance and updates use USB |
-| **Ethernet** | HPM5E00EVK (ENET0 Gigabit port) | IPv4 TCP `tcp://<ip>:7799`, DHCP by default | Shares the same command engine with USB; one host at a time |
-| **Wi-Fi** | ESP32-C6-DevKitC-1 | 2.4 GHz Wi-Fi 6 + TCP 7799; BLE for first-time provisioning | Wireless deployment, optional mDNS; uses ProbeX V2.0 over TCP 7799 like Ethernet |
-
-```sh
-# USB: auto-discover or select by serial number
-probex-cli --probe PXLITE-FB71D740 probe-info
-
-# Ethernet / Wi-Fi: the same TCP port 7799
-probex-cli --probe tcp://192.168.10.8:7799 probe-info
-```
-
-**ProbeX Desktop** switches between USB and TCP modes on the Debugger page and can scan the local subnet for ProbeX probes; `probex-cli` connects directly with `--probe tcp://<ip>:7799`. For the Wi-Fi firmware, complete the first-time 2.4 GHz provisioning over BLE (`PROBEX-XXXXXX`, default PoP `probex1234`), then find the assigned IP in the serial log or on your router.
-
-> **Security notice:** ProbeX TCP (7799) currently provides no authentication or encryption. Use it only on an isolated, trusted lab LAN; never forward the port or expose it to untrusted networks.
-
-### Protocol & Interface Support Matrix
-
-| Target Category | Protocols / Interfaces | Key Capabilities |
-| --- | --- | --- |
-| **Arm Cortex-M** | `SWD` · `JTAG` | Flashing & stepping, CMSIS-Pack / `.flm` import, high-speed SEGGER RTT, live capture |
-| **RISC-V** | `4-wire JTAG` · `2-wire cJTAG (OScan1)` | Multi-core / multi-hart debugging, packed primitives & OScan1 windowing, SEGGER RTT, live capture |
-| **WCH QingKe** | `1-wire SDI` · `2-wire RVSWD` | CH32 flashing & debugging with live in-session `SDI → RVSWD` switch |
-| **FPGA & Raw Scans** | `Raw JTAG` · `Raw cJTAG` · `Vivado XVC` | Multi-vendor FPGA bitstream loading, custom TAP chains, standalone FPGA programmer & `openFPGALoader` |
-| **Standalone Storage** | `SPI Tunnel (JEDEC / SFDP)` | MCU-less external SPI NOR Flash identification, read/write/verify, QE bit & block protection |
-| **Logs & Test Fixtures** | `SEGGER RTT` · `USB CDC UART` · `GPIO` | Bidirectional high-speed logs, serial console, pin control / timed pulses / edge capture & ordered SPI+GPIO |
-
-### Core Repositories
-
-| Repository | Role | What You Can Do |
-| --- | --- | --- |
-| [**probex-firmware**](https://github.com/probex-embedded/probex-firmware) | Open ProbeX protocol & portable USB probe firmware | Pick a supported probe (HSLink Pro / akaLink Lite / HPM53xx EVK), flash firmware, or port the core to your own MCU |
-| [**probex-firmware-esp**](https://github.com/probex-embedded/probex-firmware-esp) | Wi-Fi probe firmware (ESP32-C6) | Flash Wi-Fi debug and peripheral probe firmware for ESP32-C6, with BLE provisioning, TCP 7799 access and optional mDNS |
-| [**probex-host-tools**](https://github.com/probex-embedded/probex-host-tools) | Cross-platform all-in-one host suite | Download portable Desktop, CLI, GDB Server, `probex-mcp`, `probexd`, and standalone **FPGA / SPI NOR** programmers; Desktop includes USB/TCP switching and LAN scanning |
-| [**probex-insight**](https://github.com/probex-embedded/probex-insight) | Modern open-source ELF debugger workbench | Source-level optimized-code DWARF debugging, Live Watch, SignalWave real-time scope, RTOS/SystemView & safe AI collaboration |
-
-> The Ethernet probe firmware targets the HPM5E00EVK (ENET0 + USB); its repository is not public yet.
-
-### Existing Toolchain Integrations
-
-The `probex-probe` branches below add native ProbeX USB V2.0 support so you can keep your existing workflow:
-
-- [**OpenOCD**](https://github.com/probex-embedded/openocd) — Debug Arm, RISC-V, and WCH targets in standard GDB workflows
-- [**probe-rs**](https://github.com/probex-embedded/probe-rs) — Native probe discovery and Arm/RISC-V debugging in the Rust embedded toolchain
-- [**openFPGALoader**](https://github.com/probex-embedded/openFPGALoader) — High-speed JTAG FPGA bitstream loading, SPI NOR programming, and Vivado XVC
