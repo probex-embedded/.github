@@ -78,11 +78,11 @@ probex-cli --probe tcp://192.168.10.8:7799 probe-info
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="https://raw.githubusercontent.com/probex-embedded/.github/main/profile/assets/probex-benchmarks.svg" alt="ProbeX measured throughput and sampling benchmarks" />
+      <img src="https://raw.githubusercontent.com/probex-embedded/.github/main/profile/assets/probex-benchmarks-en.svg" alt="ProbeX measured throughput and sampling benchmarks" />
       <br /><sub><b>Measured USB V2.0 throughput</b>: Raw JTAG 3.48 MB/s · SWD 2.32 MB/s · live capture 381k/s</sub>
     </td>
     <td width="50%" align="center">
-      <img src="https://raw.githubusercontent.com/probex-embedded/.github/main/profile/assets/probex-ecosystem.svg" alt="ProbeX full-stack architecture and AI-assisted debugging" />
+      <img src="https://raw.githubusercontent.com/probex-embedded/.github/main/profile/assets/probex-ecosystem-en.svg" alt="ProbeX full-stack architecture and AI-assisted debugging" />
       <br /><sub><b>Open full-stack ecosystem</b>: ProbeX Insight · Host Tools · AI MCP human approval · portable probe firmware</sub>
     </td>
   </tr>
