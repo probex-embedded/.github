@@ -1,6 +1,6 @@
 [English](README.md) | **简体中文**
 
-![ProbeX Embedded — One Open Debug Probe over USB, Ethernet and Wi-Fi](https://raw.githubusercontent.com/probex-embedded/.github/main/profile/assets/probex-org-hero.svg)
+![ProbeX Embedded — One Open Debug Probe over USB, Ethernet and Wi-Fi](https://cdn.jsdelivr.net/gh/probex-embedded/.github@28d6c8a0233b085005bb0b8638708eff5d77fbbe/profile/assets/probex-org-hero.svg)
 
 <h2 align="center">USB、网口、Wi-Fi 三路接入，统一你的整个嵌入式实验台</h2>
 
@@ -46,24 +46,24 @@ Arm SWD、RISC-V JTAG/cJTAG、WCH 专用线、FPGA 下载器、独立 SPI 烧录
 <table>
   <tr>
     <td width="50%" align="center" valign="top">
-      <img src="https://raw.githubusercontent.com/probex-embedded/.github/main/profile/assets/board-hslink-pro.jpg" alt="HSLink Pro 高速 USB 探针" />
+      <img src="https://cdn.jsdelivr.net/gh/probex-embedded/.github@28d6c8a0233b085005bb0b8638708eff5d77fbbe/profile/assets/board-hslink-pro.jpg" alt="HSLink Pro 高速 USB 探针" />
       <br /><b>HSLink Pro · akaLink Lite · HPM53xx EVK</b>（USB 高速 HS）
       <br /><sub>Raw JTAG <b>3.48 MB/s</b> · SWD <b>2.32 MB/s</b> · 采样 <b>381 kSa/s</b></sub>
     </td>
     <td width="50%" align="center" valign="top">
-      <img src="https://raw.githubusercontent.com/probex-embedded/.github/main/profile/assets/board-pico2.jpg" alt="Raspberry Pi Pico 2 RP2350 探针" />
+      <img src="https://cdn.jsdelivr.net/gh/probex-embedded/.github@28d6c8a0233b085005bb0b8638708eff5d77fbbe/profile/assets/board-pico2.jpg" alt="Raspberry Pi Pico 2 RP2350 探针" />
       <br /><b>Raspberry Pi Pico 2 (RP2350)</b>（USB 全速 FS · 30 元级入门）
       <br /><sub>BOOTSEL 拖入 UF2 · 3 线 SWD · <b>1.069 MB/s</b> · <b>250 kSa/s</b> 零丢包</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center" valign="top">
-      <img src="https://raw.githubusercontent.com/probex-embedded/.github/main/profile/assets/board-ethernet.jpg" alt="HPM5E00EVK 千兆以太网探针" />
+      <img src="https://cdn.jsdelivr.net/gh/probex-embedded/.github@28d6c8a0233b085005bb0b8638708eff5d77fbbe/profile/assets/board-ethernet.jpg" alt="HPM5E00EVK 千兆以太网探针" />
       <br /><b>HPM5E00EVK（ENET0 + USB）</b>（千兆以太网）
       <br /><sub><b>50 MHz JTAG</b>：USB <b>2.95 MB/s</b> · TCP <b>2.44 MB/s</b> · <b>708 kSa/s</b> · <b>403 µs</b> 快照</sub>
     </td>
     <td width="50%" align="center" valign="top">
-      <img src="https://raw.githubusercontent.com/probex-embedded/.github/main/profile/assets/board-esp32c6.jpg" alt="ESP32-C6-DevKitC-1 Wi-Fi 6 探针" />
+      <img src="https://cdn.jsdelivr.net/gh/probex-embedded/.github@28d6c8a0233b085005bb0b8638708eff5d77fbbe/profile/assets/board-esp32c6.jpg" alt="ESP32-C6-DevKitC-1 Wi-Fi 6 探针" />
       <br /><b>ESP32-C6-DevKitC-1</b>（Wi-Fi 6 + BLE）
       <br /><sub>Wi-Fi 20 MHz SWD：读 <b>1,028 KiB/s</b> · 写 <b>1,048 KiB/s</b> · 采样 &amp; RTT</sub>
     </td>
@@ -113,11 +113,11 @@ probex-cli --probe tcp://192.168.10.8:7799 probe-info
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="https://raw.githubusercontent.com/probex-embedded/.github/main/profile/assets/probex-benchmarks.svg" alt="ProbeX 实测吞吐与采样基准" />
+      <img src="https://cdn.jsdelivr.net/gh/probex-embedded/.github@28d6c8a0233b085005bb0b8638708eff5d77fbbe/profile/assets/probex-benchmarks.svg" alt="ProbeX 实测吞吐与采样基准" />
       <br /><sub><b>实测 USB V2.0 吞吐</b>：Raw JTAG 3.48 MB/s · SWD 2.32 MB/s · 不停机采样 381k/s · Arm 快照 518 µs</sub>
     </td>
     <td width="50%" align="center">
-      <img src="https://raw.githubusercontent.com/probex-embedded/.github/main/profile/assets/probex-ecosystem.svg" alt="ProbeX 全栈架构与 AI 协同调试" />
+      <img src="https://cdn.jsdelivr.net/gh/probex-embedded/.github@28d6c8a0233b085005bb0b8638708eff5d77fbbe/profile/assets/probex-ecosystem.svg" alt="ProbeX 全栈架构与 AI 协同调试" />
       <br /><sub><b>全栈开放生态</b>：ProbeX Insight · Host Tools · <code>probex-backend</code> · 可移植固件（含 Pico 2）</sub>
     </td>
   </tr>

@@ -1,6 +1,6 @@
 [简体中文](README.zh-CN.md) | **English**
 
-![ProbeX Embedded — One Open Debug Probe over USB, Ethernet and Wi-Fi](https://raw.githubusercontent.com/probex-embedded/.github/main/profile/assets/probex-org-hero.svg)
+![ProbeX Embedded — One Open Debug Probe over USB, Ethernet and Wi-Fi](https://cdn.jsdelivr.net/gh/probex-embedded/.github@28d6c8a0233b085005bb0b8638708eff5d77fbbe/profile/assets/probex-org-hero.svg)
 
 <h2 align="center">USB, Ethernet &amp; Wi-Fi — One Debug Probe for Your Entire Bench</h2>
 
@@ -46,24 +46,24 @@ Arm SWD, RISC-V JTAG/cJTAG, WCH adapters, FPGA download cables, standalone SPI p
 <table>
   <tr>
     <td width="50%" align="center" valign="top">
-      <img src="https://raw.githubusercontent.com/probex-embedded/.github/main/profile/assets/board-hslink-pro.jpg" alt="HSLink Pro USB High-Speed Probe" />
+      <img src="https://cdn.jsdelivr.net/gh/probex-embedded/.github@28d6c8a0233b085005bb0b8638708eff5d77fbbe/profile/assets/board-hslink-pro.jpg" alt="HSLink Pro USB High-Speed Probe" />
       <br /><b>HSLink Pro · akaLink Lite · HPM53xx EVK</b> (USB HS)
       <br /><sub>Up to <b>3.48 MB/s</b> JTAG · <b>2.32 MB/s</b> SWD · <b>381 kSa/s</b> live capture</sub>
     </td>
     <td width="50%" align="center" valign="top">
-      <img src="https://raw.githubusercontent.com/probex-embedded/.github/main/profile/assets/board-pico2.jpg" alt="Raspberry Pi Pico 2 RP2350 Probe" />
+      <img src="https://cdn.jsdelivr.net/gh/probex-embedded/.github@28d6c8a0233b085005bb0b8638708eff5d77fbbe/profile/assets/board-pico2.jpg" alt="Raspberry Pi Pico 2 RP2350 Probe" />
       <br /><b>Raspberry Pi Pico 2 (RP2350)</b> (USB FS · $5 Entry)
       <br /><sub>BOOTSEL UF2 · 3-wire SWD · <b>1.069 MB/s</b> · <b>250 kSa/s</b> lossless</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center" valign="top">
-      <img src="https://raw.githubusercontent.com/probex-embedded/.github/main/profile/assets/board-ethernet.jpg" alt="HPM5E00EVK Gigabit Ethernet Probe" />
+      <img src="https://cdn.jsdelivr.net/gh/probex-embedded/.github@28d6c8a0233b085005bb0b8638708eff5d77fbbe/profile/assets/board-ethernet.jpg" alt="HPM5E00EVK Gigabit Ethernet Probe" />
       <br /><b>HPM5E00EVK (ENET0 + USB)</b> (Gigabit Ethernet)
       <br /><sub><b>50 MHz JTAG</b>: <b>2.95 MB/s</b> USB · <b>2.44 MB/s</b> TCP · <b>708 kSa/s</b> · <b>403 µs</b> snap</sub>
     </td>
     <td width="50%" align="center" valign="top">
-      <img src="https://raw.githubusercontent.com/probex-embedded/.github/main/profile/assets/board-esp32c6.jpg" alt="ESP32-C6-DevKitC-1 Wi-Fi 6 Probe" />
+      <img src="https://cdn.jsdelivr.net/gh/probex-embedded/.github@28d6c8a0233b085005bb0b8638708eff5d77fbbe/profile/assets/board-esp32c6.jpg" alt="ESP32-C6-DevKitC-1 Wi-Fi 6 Probe" />
       <br /><b>ESP32-C6-DevKitC-1</b> (Wi-Fi 6 + BLE)
       <br /><sub>Wi-Fi 20 MHz SWD: <b>1,028 KiB/s</b> R · <b>1,048 KiB/s</b> W · Sampling &amp; RTT</sub>
     </td>
@@ -113,11 +113,11 @@ probex-cli --probe tcp://192.168.10.8:7799 probe-info
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="https://raw.githubusercontent.com/probex-embedded/.github/main/profile/assets/probex-benchmarks-en.svg" alt="ProbeX measured throughput and sampling benchmarks" />
+      <img src="https://cdn.jsdelivr.net/gh/probex-embedded/.github@28d6c8a0233b085005bb0b8638708eff5d77fbbe/profile/assets/probex-benchmarks-en.svg" alt="ProbeX measured throughput and sampling benchmarks" />
       <br /><sub><b>Measured USB V2.0 throughput</b>: Raw JTAG 3.48 MB/s · SWD 2.32 MB/s · live capture 381k/s · Arm snapshot 518 µs</sub>
     </td>
     <td width="50%" align="center">
-      <img src="https://raw.githubusercontent.com/probex-embedded/.github/main/profile/assets/probex-ecosystem-en.svg" alt="ProbeX full-stack architecture and AI-assisted debugging" />
+      <img src="https://cdn.jsdelivr.net/gh/probex-embedded/.github@28d6c8a0233b085005bb0b8638708eff5d77fbbe/profile/assets/probex-ecosystem-en.svg" alt="ProbeX full-stack architecture and AI-assisted debugging" />
       <br /><sub><b>Open full-stack ecosystem</b>: ProbeX Insight · Host Tools · <code>probex-backend</code> · portable firmware (incl. Pico 2)</sub>
     </td>
   </tr>
