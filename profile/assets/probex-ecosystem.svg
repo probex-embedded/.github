@@ -16,48 +16,55 @@
 
   <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
     <!-- Header -->
-    <text x="24" y="34" fill="#f8fafc" font-size="16" font-weight="700">全栈开源架构与 AI 协同调试</text>
-    <text x="24" y="53" fill="#8ea4be" font-size="11.5">全栈工作台、共享 Rust/WASM 后端与可移植探针固件</text>
+    <text x="24" y="34" fill="#f8fafc" font-size="16" font-weight="700">全栈架构、IDE 生态与 AI 协同调试</text>
+    <text x="24" y="53" fill="#8ea4be" font-size="11.5">ELF 工作台、Keil MDK 原生插件、共享 Rust/WASM 后端与可移植固件</text>
 
-    <rect x="492" y="20" width="124" height="24" rx="12" fill="#a78bfa" fill-opacity="0.14" stroke="#a78bfa" stroke-opacity="0.4"/>
-    <text x="554" y="36" text-anchor="middle" fill="#c4b5fd" font-size="11" font-weight="700">Open · Zero Lock-In</text>
+    <rect x="484" y="20" width="132" height="24" rx="12" fill="#a78bfa" fill-opacity="0.14" stroke="#a78bfa" stroke-opacity="0.4"/>
+    <text x="550" y="36" text-anchor="middle" fill="#c4b5fd" font-size="11" font-weight="700">Zero IDE Lock-In</text>
 
     <line x1="24" y1="68" x2="616" y2="68" stroke="#1e354d" stroke-width="1"/>
 
-    <!-- Tier 1: Applications & AI -->
-    <text x="24" y="86" fill="#7dd3fc" font-size="10.5" font-weight="700" letter-spacing="0.8">01 · 工作台、工具链与 AI 助手</text>
+    <!-- Tier 1: Applications, IDEs & AI -->
+    <text x="24" y="86" fill="#7dd3fc" font-size="10.5" font-weight="700" letter-spacing="0.8">01 · 工作台、上位机、IDE 与 AI 助手</text>
 
     <g transform="translate(24, 94)">
       <!-- Insight -->
-      <rect x="0" y="0" width="188" height="62" rx="10" fill="#10253b" stroke="#38bdf8" stroke-opacity="0.5"/>
-      <text x="12" y="21" fill="#f8fafc" font-size="13" font-weight="700">ProbeX Insight</text>
-      <text x="12" y="37" fill="#93c5fd" font-size="10.5">桌面端 (Tauri) + WebUSB</text>
-      <text x="12" y="52" fill="#8ea4be" font-size="10.5">DWARF · 波形 · RTOS · MCP</text>
+      <rect x="0" y="0" width="140" height="62" rx="10" fill="#10253b" stroke="#38bdf8" stroke-opacity="0.5"/>
+      <text x="11" y="21" fill="#f8fafc" font-size="12" font-weight="700">ProbeX Insight</text>
+      <text x="11" y="37" fill="#93c5fd" font-size="9.8">桌面端 + WebUSB</text>
+      <text x="11" y="52" fill="#8ea4be" font-size="9.5">DWARF · 波形 · RTOS</text>
 
       <!-- Host Tools -->
-      <rect x="202" y="0" width="188" height="62" rx="10" fill="#10253b" stroke="#38f2cf" stroke-opacity="0.45"/>
-      <text x="214" y="21" fill="#f8fafc" font-size="13" font-weight="700">ProbeX Host Tools</text>
-      <text x="214" y="37" fill="#5eead4" font-size="10.5">Desktop · CLI · GDB Server</text>
-      <text x="214" y="52" fill="#8ea4be" font-size="10.5">独立 FPGA / SPI NOR 烧录</text>
+      <rect x="150" y="0" width="140" height="62" rx="10" fill="#10253b" stroke="#38f2cf" stroke-opacity="0.45"/>
+      <text x="161" y="21" fill="#f8fafc" font-size="12" font-weight="700">Host Tools</text>
+      <text x="161" y="37" fill="#5eead4" font-size="9.8">Desktop · CLI · GDB</text>
+      <text x="161" y="52" fill="#8ea4be" font-size="9.5">FPGA / SPI NOR 烧录</text>
+
+      <!-- Keil MDK -->
+      <rect x="300" y="0" width="140" height="62" rx="10" fill="#12243c" stroke="#60a5fa" stroke-opacity="0.55"/>
+      <text x="311" y="21" fill="#f8fafc" font-size="12" font-weight="700">Keil MDK 插件</text>
+      <text x="311" y="37" fill="#93c5fd" font-size="9.8">µVision 5 原生驱动</text>
+      <text x="311" y="52" fill="#8ea4be" font-size="9.5">波形 · EVR · ETM 跟踪</text>
 
       <!-- AI MCP -->
-      <rect x="404" y="0" width="188" height="62" rx="10" fill="#1a1c3a" stroke="#a78bfa" stroke-opacity="0.6"/>
-      <text x="416" y="21" fill="#ede9fe" font-size="13" font-weight="700">AI Agents (MCP)</text>
-      <text x="416" y="37" fill="#c4b5fd" font-size="10.5">Claude · Cursor · Codex</text>
-      <text x="416" y="52" fill="#a5b4fc" font-size="10.5">29 工具 · 人工审批 &amp; 急停</text>
+      <rect x="450" y="0" width="142" height="62" rx="10" fill="#1a1c3a" stroke="#a78bfa" stroke-opacity="0.6"/>
+      <text x="461" y="21" fill="#ede9fe" font-size="12" font-weight="700">AI Agents (MCP)</text>
+      <text x="461" y="37" fill="#c4b5fd" font-size="9.8">Claude · Cursor · Codex</text>
+      <text x="461" y="52" fill="#a5b4fc" font-size="9.5">29 工具 · 人工审批</text>
     </g>
 
     <!-- Connectors Tier 1 -> Tier 2 -->
     <g stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.5" fill="none">
-      <line x1="118" y1="156" x2="118" y2="174"/>
-      <line x1="320" y1="156" x2="320" y2="174"/>
-      <line x1="522" y1="156" x2="522" y2="174"/>
+      <line x1="94" y1="156" x2="94" y2="174"/>
+      <line x1="244" y1="156" x2="244" y2="174"/>
+      <line x1="394" y1="156" x2="394" y2="174"/>
+      <line x1="545" y1="156" x2="545" y2="174"/>
     </g>
 
     <!-- Tier 2: Shared Backend & Open Protocol -->
     <g transform="translate(24, 174)">
       <rect x="0" y="0" width="592" height="52" rx="10" fill="url(#proto-bar)" stroke="#38f2cf" stroke-opacity="0.55" stroke-width="1.2"/>
-      <text x="16" y="21" fill="#38f2cf" font-size="12.2" font-weight="800">02 · probex-backend (Rust / WASM) · ProbeX V2.0 原语 · probexd 租约</text>
+      <text x="16" y="21" fill="#38f2cf" font-size="12" font-weight="800">02 · ProbeX V2.0 开源协议 · probex-backend (Rust / WASM) · probexd 租约</text>
       <text x="16" y="40" fill="#cbd5e1" font-size="10">USB / 网口 / Wi-Fi 三路接入 · 7,192 器件目录 · Flash 断点 · OpenOCD / probe-rs / openFPGALoader</text>
     </g>
 
