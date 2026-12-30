@@ -1,21 +1,20 @@
 [简体中文](README.zh-CN.md) | **English**
 
-![ProbeX Embedded — One Open Debug Probe over USB, Ethernet and Wi-Fi](https://cdn.jsdelivr.net/gh/probex-embedded/.github@97dd8041d0ceaf19d548123f258779e8a74d9f6a/profile/assets/probex-org-hero.svg)
+![ProbeX Embedded — Open Debug Probe & Native Toolchain over USB, Ethernet and Wi-Fi](https://cdn.jsdelivr.net/gh/probex-embedded/.github@ecd7176f477c9bf491496c3cc8bb8ec20bfc8017/profile/assets/probex-org-hero.svg)
 
 <h2 align="center">USB, Ethernet &amp; Wi-Fi — One Debug Probe for Your Entire Bench</h2>
 
 <p align="center">
-  One open ProbeX V2.0 debug protocol · Portable probe firmware (USB / Ethernet / Wi-Fi) · Shared Rust/WASM backend · Cross-platform host suite · Native VS Code &amp; Keil MDK plugins · AI-native MCP/ACP ELF workbench
+  Open ProbeX V2.0 protocol · Portable probe firmware · Rust/WASM backend · Native VS Code &amp; Keil plugins · WebUSB · MCP/ACP
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Targets-Arm%20%7C%20RISC--V%20%7C%20WCH%20%7C%20FPGA%20%7C%20SPI%20NOR-0ea5e9" alt="Targets" />
-  <img src="https://img.shields.io/badge/Access-USB%20%7C%20Ethernet%20%7C%20Wi--Fi-06b6d4" alt="Access: USB, Ethernet, Wi-Fi" />
-  <img src="https://img.shields.io/badge/IDEs-VS%20Code%20%7C%20Keil%20MDK%20%7C%20Insight%20%7C%20GDB-2563eb" alt="IDEs: VS Code, Keil MDK, ProbeX Insight, GDB" />
-  <img src="https://img.shields.io/badge/Throughput-Up%20to%203.48%20MB%2Fs-10b981" alt="Throughput" />
-  <img src="https://img.shields.io/badge/Catalog-7%2C193%20Flash%20%7C%2016k%2B%20Devices-0284c7" alt="Cortex-M Catalog" />
-  <img src="https://img.shields.io/badge/AI%20Debugging-MCP%20%26%20ACP%20Ready-8b5cf6" alt="MCP & ACP Ready" />
-  <img src="https://img.shields.io/badge/License-BSD--3--Clause-2ea043" alt="BSD-3-Clause" />
+  <img src="https://img.shields.io/badge/Targets-Arm%20%7C%20RISC--V%20%7C%20WCH%20%7C%20FPGA%20%7C%20SPI%20NOR-1f5f8b" alt="Targets" />
+  <img src="https://img.shields.io/badge/Access-USB%20%7C%20Ethernet%20%7C%20Wi--Fi-1d6f63" alt="Access: USB, Ethernet, Wi-Fi" />
+  <img src="https://img.shields.io/badge/IDEs-VS%20Code%20%7C%20Keil%20MDK%20%7C%20Insight%20%7C%20GDB-1f5f8b" alt="IDEs: VS Code, Keil MDK, ProbeX Insight, GDB" />
+  <img src="https://img.shields.io/badge/Throughput-Up%20to%203.48%20MB%2Fs-1d6f63" alt="Throughput" />
+  <img src="https://img.shields.io/badge/Flash-CMSIS--Pack%20%7C%20FLM%20%7C%20SW%20Breakpoints-4b6475" alt="Flash Support" />
+  <img src="https://img.shields.io/badge/License-BSD--3--Clause-4b6475" alt="BSD-3-Clause" />
 </p>
 
 <p align="center">
@@ -29,17 +28,19 @@
 
 ---
 
-### Stop Stacking Single-Purpose Debuggers on Your Desk
+### Core Capabilities: Arm Cortex-M & RISC-V
 
-Arm SWD, RISC-V JTAG/cJTAG, WCH adapters, FPGA download cables, standalone SPI programmers, USB-UART bridges… **ProbeX unifies them all with one open ProbeX V2.0 protocol and portable probe firmware across USB, Ethernet, and Wi-Fi**, delivering near-hardware-limit throughput and low latency across your entire bench.
+| Area | Arm Cortex-M | RISC-V |
+| --- | --- | --- |
+| **Debug Spec & Links** | **ADIv5 / ADIv6 (APv1 / APv2)**: SWD · JTAG · multi-TAP chain · `SWDv2 TARGETSEL` · APv1/APv2 core debug/R/W/RTT · Armv8-M banked regs | **Debug Spec v0.13 / v1.0 (RV32 / RV64)**: 4-wire JTAG · 2-wire cJTAG (OScan1 sliding window + packed responses) · multi-TAP · auto TAP resync · WCH in-session `SDI → RVSWD` |
+| **Probe Acceleration** | 32-reg batch read (incl. FPU / MVE) · 16-reg snapshot `518 µs` · batch FPB install · step-with-snapshot · native DFP batch | Single-round-trip stop snapshot (regs + CFI stack prefetch + 3-hop pointer walk) · 16-reg snapshot `403 µs` · ordered CSR batch · Exact non-replay memory · atomic reset |
+| **Multicore & Memory** | Single-probe heterogeneous multicore by AP (e.g. M85 + M33) · independent ELF / Call Stack / Watch · byte-preserving multi-bank erase · RAM ELF | Single-probe multi-hart (independent ELF / Call Stack / Watch) · SBA / D-Cache coherency guard · RAM / Flash XIP / SDRAM layouts |
+| **Breakpoints & Triggers** | CMSIS-Pack / FLM flashing · Flash SW breakpoints (sector backup/coalescing/verify + Thumb emulation/displaced step) · paired DWT watchpoints | Flash SW breakpoints (sector coalescing + host emulation / `ProgBuf` step) · 1–4 slot chained triggers (R/W/X) · auto hardware slot refill |
+| **IDEs & Diagnostics** | [**VS Code**](https://github.com/probex-embedded/probex-debug-vsc-plugin) / [**Keil MDK**](https://github.com/probex-embedded/probex-keil-plugin) / [**Insight**](https://github.com/probex-embedded/probex-insight) (zero GDB) · passive Attach · 381 kSa/s scope · Keil Eth/Wi-Fi & SWO-less Logic Analyzer (MEM-AP) · HardFault unwind · zero-code-change RTOS · live SystemView · RTT / SWO / RP2350 ETM | [**VS Code**](https://github.com/probex-embedded/probex-debug-vsc-plugin) / [**Insight**](https://github.com/probex-embedded/probex-insight) (zero GDB) · passive Attach · up to 708 kSa/s scope · bidirectional RTT · zero-code-change RTOS · live SystemView · offline `.probex-dump` replay · HPM SDK one-click F5 |
 
-- **One Open Protocol, Three Paths & Multi-Target**: One ProbeX V2.0 engine across **USB, Ethernet, and Wi-Fi** for **Arm Cortex-M, RISC-V, WCH, FPGAs, and SPI NOR**, running on HPM53xx, MCU-Link PA6, RP2350, RP2040, ESP32-C6, and more.
-- **High Performance & Live Observability**: Firmware-offloaded batch primitives and hardware-timed sampling deliver high throughput, low-latency stepping, and non-intrusive live waveforms, SEGGER RTT, and SWO (per-board figures below).
-- **Native IDE Plugins, Zero Lock-In**: Debug directly inside [**VS Code**](https://github.com/probex-embedded/probex-debug-vsc-plugin) (zero GDB), [**Keil MDK**](https://github.com/probex-embedded/probex-keil-plugin), or [**ProbeX Insight**](https://github.com/probex-embedded/probex-insight) (Desktop + zero-install **WebUSB**), or stay with GDB, OpenOCD, probe-rs, and openFPGALoader.
-- **Shared Rust/WASM Engine Out of the Box**: [`probex-backend`](https://github.com/probex-embedded/probex-backend) unifies desktop, WebUSB, and IDE runtimes with a massive Cortex-M catalog, CMSIS-Pack / `.flm` import, native Arm APv2, and software Flash breakpoints.
-- **AI-Native Debugging with Safety Guardrails**: Built-in **MCP** and **ACP** let Claude Code, Cursor, Codex, and VS Code agents inspect live targets and timelines safely, with human approval and emergency stop for high-risk actions.
+**Shared Protocol & Backend**: One open **ProbeX V2.0** protocol across USB / Ethernet / Wi-Fi with RTT and memory reads interleaved between sample frames and probe hardware timestamps (`0.00 ns` grid jitter on AG32 FPGA); shared [`probex-backend`](https://github.com/probex-embedded/probex-backend) (Rust/WASM) powers Desktop, VS Code, zero-install **WebUSB**, and guarded **MCP / ACP** collaboration.
 
-> **Try ProbeX in 60 seconds on hardware you already own:** Drag `ProbeX-Pico2-RP2350.uf2` or `ProbeX-Pico1-RP2040.uf2` from [Releases](https://github.com/probex-embedded/probex-firmware/releases) onto a **$4–$5 RP2350 (Pico 2) or RP2040 (Pico 1)** (`BOOTSEL` mode, 3 wires `GND`, `GP3 → SWDIO`, `GP4 → SWCLK`), or flash **NXP MCU-Link Base PA6 (`LPC55S69`)** for USB High Speed + 1.2–5 V `VTref` level shifting + hardware SWO.
+> **Try ProbeX in 60 seconds on hardware you already own:** Drag `ProbeX-Pico2-RP2350.uf2` or `ProbeX-Pico1-RP2040.uf2` from [Releases](https://github.com/probex-embedded/probex-firmware/releases) onto a **$4–$5 RP2350 (Pico 2) or RP2040 (Pico 1)** (`BOOTSEL` mode, 3 wires `GND`, `GP3 → SWDIO`, `GP4 → SWCLK`), or flash **NXP MCU-Link Base PA6 (`LPC55S69`)** for USB High Speed + 1.2–5 V `VTref` level shifting + 9.6 Mbps DMA SWO.
 
 ---
 
@@ -48,36 +49,36 @@ Arm SWD, RISC-V JTAG/cJTAG, WCH adapters, FPGA download cables, standalone SPI p
 <table>
   <tr>
     <td width="50%" align="center" valign="top">
-      <img src="https://cdn.jsdelivr.net/gh/probex-embedded/.github@97dd8041d0ceaf19d548123f258779e8a74d9f6a/profile/assets/board-hslink-pro.jpg" alt="HSLink Pro USB High-Speed Probe" />
+      <img src="https://cdn.jsdelivr.net/gh/probex-embedded/.github@ecd7176f477c9bf491496c3cc8bb8ec20bfc8017/profile/assets/board-hslink-pro.jpg" alt="HSLink Pro USB High-Speed Probe" />
       <br /><b>HSLink Pro · akaLink Lite/Pro · HPM53xx EVK</b> (USB HS)
       <br /><sub>All 6 transports · Up to <b>3.48 MB/s</b> JTAG · <b>2.32 MB/s</b> SWD · <b>381 kSa/s</b> capture</sub>
     </td>
     <td width="50%" align="center" valign="top">
-      <img src="https://cdn.jsdelivr.net/gh/probex-embedded/.github@97dd8041d0ceaf19d548123f258779e8a74d9f6a/profile/assets/board-mculink-pa6.jpg" alt="NXP MCU-Link Base PA6 LPC55S69 Probe" />
+      <img src="https://cdn.jsdelivr.net/gh/probex-embedded/.github@ecd7176f477c9bf491496c3cc8bb8ec20bfc8017/profile/assets/board-mculink-pa6.jpg" alt="NXP MCU-Link Base PA6 LPC55S69 Probe" />
       <br /><b>NXP MCU-Link Base PA6 (Dual-Core LPC55S69)</b> (USB HS)
       <br /><sub>1.2–5 V <code>VTref</code> level shifting · <b>2.05 MB/s</b> SWD · <b>326 kSa/s</b> · 9.6M DMA SWO · UF2</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center" valign="top">
-      <img src="https://cdn.jsdelivr.net/gh/probex-embedded/.github@97dd8041d0ceaf19d548123f258779e8a74d9f6a/profile/assets/board-pico2.jpg" alt="Raspberry Pi Pico 2 RP2350 Probe" />
+      <img src="https://cdn.jsdelivr.net/gh/probex-embedded/.github@ecd7176f477c9bf491496c3cc8bb8ec20bfc8017/profile/assets/board-pico2.jpg" alt="Raspberry Pi Pico 2 RP2350 Probe" />
       <br /><b>Raspberry Pi Pico 2 (RP2350)</b> (USB FS · $5 Entry)
       <br /><sub>BOOTSEL UF2 · All 6 transports + UART · <b>1.069 MB/s</b> · <b>250 kSa/s</b> lossless</sub>
     </td>
     <td width="50%" align="center" valign="top">
-      <img src="https://cdn.jsdelivr.net/gh/probex-embedded/.github@97dd8041d0ceaf19d548123f258779e8a74d9f6a/profile/assets/board-rp2040.jpg" alt="Raspberry Pi Pico 1 RP2040 Probe" />
+      <img src="https://cdn.jsdelivr.net/gh/probex-embedded/.github@ecd7176f477c9bf491496c3cc8bb8ec20bfc8017/profile/assets/board-rp2040.jpg" alt="Raspberry Pi Pico 1 RP2040 Probe" />
       <br /><b>Raspberry Pi Pico 1 / RP2040</b> (USB FS · $4 Entry)
       <br /><sub>BOOTSEL UF2 · All 6 transports (25 MHz PIO) + UART · <b>247–285 kSa/s</b> lossless</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center" valign="top">
-      <img src="https://cdn.jsdelivr.net/gh/probex-embedded/.github@97dd8041d0ceaf19d548123f258779e8a74d9f6a/profile/assets/board-ethernet.jpg" alt="HPM5E00EVK Gigabit Ethernet Probe" />
+      <img src="https://cdn.jsdelivr.net/gh/probex-embedded/.github@ecd7176f477c9bf491496c3cc8bb8ec20bfc8017/profile/assets/board-ethernet.jpg" alt="HPM5E00EVK Gigabit Ethernet Probe" />
       <br /><b>HPM5E00EVK (ENET0 + USB)</b> (Gigabit Ethernet)
       <br /><sub><b>50 MHz JTAG</b>: <b>2.95 MB/s</b> USB · <b>2.44 MB/s</b> TCP · <b>708 kSa/s</b> · <b>403 µs</b> snap</sub>
     </td>
     <td width="50%" align="center" valign="top">
-      <img src="https://cdn.jsdelivr.net/gh/probex-embedded/.github@97dd8041d0ceaf19d548123f258779e8a74d9f6a/profile/assets/board-esp32c6.jpg" alt="ESP32-C6-DevKitC-1 Wi-Fi 6 Probe" />
+      <img src="https://cdn.jsdelivr.net/gh/probex-embedded/.github@ecd7176f477c9bf491496c3cc8bb8ec20bfc8017/profile/assets/board-esp32c6.jpg" alt="ESP32-C6-DevKitC-1 Wi-Fi 6 Probe" />
       <br /><b>ESP32-C6-DevKitC-1</b> (Wi-Fi 6 + BLE)
       <br /><sub>Wi-Fi 20 MHz SWD: <b>1,028 KiB/s</b> R · <b>1,048 KiB/s</b> W · Sampling &amp; RTT</sub>
     </td>
@@ -110,8 +111,8 @@ Arm SWD, RISC-V JTAG/cJTAG, WCH adapters, FPGA download cables, standalone SPI p
 
 | Target Category | Protocols / Interfaces | Key Capabilities |
 | --- | --- | --- |
-| **Arm Cortex-M** | `SWD` · `JTAG` · `APv2` · `SWO` | 7,193 flashable records (16k+ searchable devices), native **VS Code** & **Keil µVision 5** plugins (live waveforms, SystemView RTOS timelines, multi-core, HardFault unwind, EVR/RTX & RP2350 ETM trace), CMSIS-Pack/FLM, Flash SW breakpoints, SEGGER RTT |
-| **RISC-V** | `4-wire JTAG` · `2-wire cJTAG (OScan1)` | Native **VS Code** & **ProbeX Insight** source debugging, multi-core / multi-hart, live SystemView & RTOS task stack unwinding, software Flash breakpoints, SEGGER RTT, live capture up to 708 kSa/s |
+| **Arm Cortex-M** | `SWD` · `JTAG` · `APv1/APv2` · `SWO` | Multi-vendor built-in Flash loaders, CMSIS-Pack/FLM, native **VS Code** & **Keil µVision 5** plugins (live waveforms, SystemView, multicore, HardFault unwind, EVR/RTX & RP2350 ETM), Flash SW breakpoints, SEGGER RTT |
+| **RISC-V** | `4-wire JTAG` · `2-wire cJTAG (OScan1)` | Native **VS Code** & **ProbeX Insight** source debugging, multi-hart, live SystemView & RTOS task stack unwinding, Flash SW breakpoints, SEGGER RTT, live capture up to 708 kSa/s |
 | **WCH QingKe** | `1-wire SDI` · `2-wire RVSWD` | CH32 flashing & debugging with live in-session `SDI → RVSWD` switch |
 | **FPGA & Raw Scans** | `Raw JTAG` · `Raw cJTAG` · `Vivado XVC` | Multi-vendor FPGA bitstream loading, custom TAP chains, standalone FPGA programmer & `openFPGALoader` |
 | **Standalone Storage** | `SPI Tunnel (JEDEC / SFDP)` | MCU-less external SPI NOR Flash identification, read/write/verify, QE bit & block protection |
@@ -124,11 +125,11 @@ Arm SWD, RISC-V JTAG/cJTAG, WCH adapters, FPGA download cables, standalone SPI p
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="https://cdn.jsdelivr.net/gh/probex-embedded/.github@97dd8041d0ceaf19d548123f258779e8a74d9f6a/profile/assets/probex-benchmarks-en.svg" alt="ProbeX measured throughput and sampling benchmarks" />
+      <img src="https://cdn.jsdelivr.net/gh/probex-embedded/.github@ecd7176f477c9bf491496c3cc8bb8ec20bfc8017/profile/assets/probex-benchmarks-en.svg" alt="ProbeX measured throughput and sampling benchmarks" />
       <br /><sub><b>Measured USB V2.0 throughput</b>: Raw JTAG 3.48 MB/s · SWD 2.32 MB/s · live capture 381k/s · Arm snapshot 518 µs</sub>
     </td>
     <td width="50%" align="center">
-      <img src="https://cdn.jsdelivr.net/gh/probex-embedded/.github@97dd8041d0ceaf19d548123f258779e8a74d9f6a/profile/assets/probex-ecosystem-en.svg" alt="ProbeX full-stack architecture and AI-assisted debugging" />
+      <img src="https://cdn.jsdelivr.net/gh/probex-embedded/.github@ecd7176f477c9bf491496c3cc8bb8ec20bfc8017/profile/assets/probex-ecosystem-en.svg" alt="ProbeX full-stack architecture and tool integrations" />
       <br /><sub><b>Open full-stack ecosystem</b>: Insight · VS Code · Keil MDK · Host Tools · <code>probex-backend</code> · portable firmware</sub>
     </td>
   </tr>
@@ -144,10 +145,10 @@ Arm SWD, RISC-V JTAG/cJTAG, WCH adapters, FPGA download cables, standalone SPI p
 | --- | --- | --- |
 | [**probex-firmware**](https://github.com/probex-embedded/probex-firmware) | Open ProbeX protocol & portable USB probe firmware | Flash HSLink Pro, akaLink Lite/Pro, HPM53xx, **MCU-Link Base PA6**, **RP2350 (Pico 2)**, **RP2040 (Pico 1)**, or **AGM AG32**, or port the C11 core to your own MCU |
 | [**probex-firmware-esp**](https://github.com/probex-embedded/probex-firmware-esp) | Wi-Fi probe firmware (ESP32-C6) | Wireless debug & peripheral probe over TCP 7799 — **1,028 / 1,048 KiB/s** SWD over Wi-Fi, periodic sampling & RTT |
-| [**probex-backend**](https://github.com/probex-embedded/probex-backend) | Shared Rust / WASM debug backend | Frontend-agnostic workspace (13 crates) powering Host Tools & Insight: 7,193 Cortex-M records, CMSIS-Pack/FLM, APv2, Flash breakpoints |
+| [**probex-backend**](https://github.com/probex-embedded/probex-backend) | Shared Rust / WASM debug backend | Frontend-agnostic workspace (13 crates) powering Host Tools & Insight: multi-vendor Flash loaders, CMSIS-Pack/FLM, APv1/APv2, Flash breakpoints & instruction stepping |
 | [**probex-host-tools**](https://github.com/probex-embedded/probex-host-tools) | Cross-platform all-in-one host suite | Portable Desktop (USB/TCP + multi-NIC LAN scan), CLI, GDB Server, `probex-mcp`, `probexd`, and standalone **FPGA / SPI NOR** programmers |
 | [**probex-insight**](https://github.com/probex-embedded/probex-insight) | Modern ELF debugger workbench (Desktop + WebUI) | Arm Cortex-M, RISC-V & WCH source debugging, SignalWave 200 kHz scope, RTOS/SystemView, GDB `vFlash`, WebUSB/WASM & built-in MCP |
-| [**probex-debug-vsc-plugin**](https://github.com/probex-embedded/probex-debug-vsc-plugin) | Native VS Code debugger extension (Windows / Linux / macOS) | Zero-GDB Cortex-M & RISC-V debugging, probe-timed oscilloscope, passive Attach, RTT, SWO/ITM, live SystemView RTOS timelines, multi-core & VS Code LM / ACP AI export |
+| [**probex-debug-vsc-plugin**](https://github.com/probex-embedded/probex-debug-vsc-plugin) | Native VS Code debugger extension (Windows / Linux / macOS) | Zero-GDB Cortex-M & RISC-V debugging, probe-timed oscilloscope, passive Attach, RTT, SWO/ITM, live SystemView RTOS timelines, multicore & VS Code LM / ACP AI export |
 | [**probex-keil-plugin**](https://github.com/probex-embedded/probex-keil-plugin) | Native Keil MDK (µVision 5) debugger plugin | Windows installer, bilingual guides & examples for USB/TCP Cortex-M Flash & RAM debug, Attach, Live Watch, Logic Analyzer, Event Recorder/RTX & RP2350 ETM trace |
 
 > The Ethernet probe firmware targets the HPM5E00EVK (ENET0 + USB); its repository is not public yet. `probex-keil-plugin` distributes the Windows µVision driver binary alongside public documentation and examples.

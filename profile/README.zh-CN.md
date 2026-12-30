@@ -1,21 +1,20 @@
 [English](README.md) | **简体中文**
 
-![ProbeX Embedded — One Open Debug Probe over USB, Ethernet and Wi-Fi](https://cdn.jsdelivr.net/gh/probex-embedded/.github@97dd8041d0ceaf19d548123f258779e8a74d9f6a/profile/assets/probex-org-hero.svg)
+![ProbeX Embedded — Open Debug Probe & Native Toolchain over USB, Ethernet and Wi-Fi](https://cdn.jsdelivr.net/gh/probex-embedded/.github@ecd7176f477c9bf491496c3cc8bb8ec20bfc8017/profile/assets/probex-org-hero.svg)
 
 <h2 align="center">USB、网口、Wi-Fi 三路接入，统一你的整个嵌入式实验台</h2>
 
 <p align="center">
-  同一套开源 ProbeX V2.0 调试协议 · 可移植探针固件（USB / 以太网 / Wi-Fi）· 共享 Rust/WASM 后端 · 跨平台全能上位机 · VS Code &amp; Keil MDK 原生插件 · 原生 AI 协同（MCP/ACP）ELF 工作台
+  ProbeX V2.0 协议 · 可移植探针固件 · Rust/WASM 后端 · VS Code &amp; Keil 原生插件 · WebUSB · MCP/ACP
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Targets-Arm%20%7C%20RISC--V%20%7C%20WCH%20%7C%20FPGA%20%7C%20SPI%20NOR-0ea5e9" alt="Targets" />
-  <img src="https://img.shields.io/badge/Access-USB%20%7C%20Ethernet%20%7C%20Wi--Fi-06b6d4" alt="Access: USB, Ethernet, Wi-Fi" />
-  <img src="https://img.shields.io/badge/IDEs-VS%20Code%20%7C%20Keil%20MDK%20%7C%20Insight%20%7C%20GDB-2563eb" alt="IDEs: VS Code, Keil MDK, ProbeX Insight, GDB" />
-  <img src="https://img.shields.io/badge/Throughput-Up%20to%203.48%20MB%2Fs-10b981" alt="Throughput" />
-  <img src="https://img.shields.io/badge/Catalog-7%2C193%20Flash%20%7C%2016k%2B%20Devices-0284c7" alt="Cortex-M Catalog" />
-  <img src="https://img.shields.io/badge/AI%20Debugging-MCP%20%26%20ACP%20Ready-8b5cf6" alt="MCP & ACP Ready" />
-  <img src="https://img.shields.io/badge/License-BSD--3--Clause-2ea043" alt="BSD-3-Clause" />
+  <img src="https://img.shields.io/badge/Targets-Arm%20%7C%20RISC--V%20%7C%20WCH%20%7C%20FPGA%20%7C%20SPI%20NOR-1f5f8b" alt="Targets" />
+  <img src="https://img.shields.io/badge/Access-USB%20%7C%20Ethernet%20%7C%20Wi--Fi-1d6f63" alt="Access: USB, Ethernet, Wi-Fi" />
+  <img src="https://img.shields.io/badge/IDEs-VS%20Code%20%7C%20Keil%20MDK%20%7C%20Insight%20%7C%20GDB-1f5f8b" alt="IDEs: VS Code, Keil MDK, ProbeX Insight, GDB" />
+  <img src="https://img.shields.io/badge/Throughput-Up%20to%203.48%20MB%2Fs-1d6f63" alt="Throughput" />
+  <img src="https://img.shields.io/badge/Flash-CMSIS--Pack%20%7C%20FLM%20%7C%20SW%20Breakpoints-4b6475" alt="Flash Support" />
+  <img src="https://img.shields.io/badge/License-BSD--3--Clause-4b6475" alt="BSD-3-Clause" />
 </p>
 
 <p align="center">
@@ -29,17 +28,19 @@
 
 ---
 
-### 告别桌上堆满单用途调试器
+### Cortex-M 与 RISC-V 核心能力
 
-Arm SWD、RISC-V JTAG/cJTAG、WCH 专用线、FPGA 下载器、独立 SPI 烧录器、USB 转串口……**ProbeX 用一套开源 ProbeX V2.0 协议与可移植探针固件将其全部整合，并同时支持 USB、以太网与 Wi-Fi 三条接入通路**，在各类目标上提供接近硬件极限的吞吐与低延迟体验。
+| 维度 | Arm Cortex-M | RISC-V |
+| --- | --- | --- |
+| **协议与链路** | **ADIv5 / ADIv6（APv1 / APv2）**：SWD · JTAG · 多 TAP 链 · `SWDv2 TARGETSEL` · APv1/APv2 核调试/读写/RTT · Armv8-M 分组寄存器 | **Debug Spec v0.13 / v1.0（RV32 / RV64）**：4 线 JTAG · 2 线 cJTAG（OScan1 滑动窗口 + 回执合包）· 多 TAP 链 · 自动 TAP 重同步 · WCH 同会话 `SDI → RVSWD` |
+| **探针侧加速** | 单次 32 寄存器批量读（含 FPU / MVE）· 16 寄存器快照 `518 µs` · 批量安装 FPB · 带快照单步 · 原生 DFP 批处理 | 单次往返抓停机现场（寄存器 + 栈预读 + 3 跳指针）· 16 寄存器快照 `403 µs` · CSR 批读写 · Exact 不重放访存 · 原子复位事务 |
+| **多核与内存** | 单探针同 SWD 按 AP 附加异构多核（如 M85 + M33）· 独立 ELF / 调用栈 / Watch · 多 Bank 保留擦除 · 纯 RAM ELF 调试 | 单探针多 Hart 同调（独立 ELF / 调用栈 / Watch）· SBA / D-Cache 一致性保护 · RAM / Flash XIP / SDRAM 链接布局 |
+| **断点与观察点** | CMSIS-Pack / FLM 烧录 · Flash 软断点（扇区备份/合并写/回读校验 + Thumb 模拟/搬移步过减擦写）· 配对 DWT 观察点 | Flash 软断点（同扇区合并 + 主机推演 / `ProgBuf` 步过减擦写）· 1–4 槽链式触发器（读/写/执行）· 硬件槽满自动补位 |
+| **IDE 与诊断** | [**VS Code**](https://github.com/probex-embedded/probex-debug-vsc-plugin) / [**Keil MDK**](https://github.com/probex-embedded/probex-keil-plugin) / [**Insight**](https://github.com/probex-embedded/probex-insight)（免 GDB）· 无损 Attach · 381 kSa/s 波形 · Keil 网口/Wi-Fi 与免 SWO 波形（MEM-AP）· HardFault 栈穿透 · 不改固件查 RTOS 任务与栈 · 实时 SystemView · RTT / SWO / RP2350 ETM | [**VS Code**](https://github.com/probex-embedded/probex-debug-vsc-plugin) / [**Insight**](https://github.com/probex-embedded/probex-insight)（免 GDB）· 无损 Attach · 最高 708 kSa/s 波形 · 双向 RTT · 不改固件查 RTOS 任务与栈 · 实时 SystemView · 离线 `.probex-dump` 复盘 · HPM SDK 一键 F5 |
 
-- **一把探针，三路接入，多架构通吃**：同一套开源 ProbeX V2.0 协议与可移植固件覆盖 **USB、以太网与 Wi-Fi**，支持 **Arm Cortex-M、RISC-V、WCH、FPGA 与外部 SPI NOR**，可运行在 HPM53xx、MCU-Link PA6、RP2350、RP2040、ESP32-C6 等多种硬件上。
-- **高性能与不停机实时观测**：通过探针端批处理原语与硬件定时采样，兼顾高吞吐、低延迟与不停机变量波形、SEGGER RTT 及 SWO 观测（各板卡实测指标见下表）。
-- **主流 IDE 原生直连，零锁定**：提供零 GDB 的 [**VS Code 原生插件**](https://github.com/probex-embedded/probex-debug-vsc-plugin)、[**Keil MDK 原生插件**](https://github.com/probex-embedded/probex-keil-plugin) 与桌面/免安装 **WebUSB** 工作台 [**ProbeX Insight**](https://github.com/probex-embedded/probex-insight)，同时兼容 GDB、OpenOCD、probe-rs 与 openFPGALoader。
-- **统一 Rust/WASM 引擎，开箱即用**：[`probex-backend`](https://github.com/probex-embedded/probex-backend) 统一驱动上位机、网页端与插件运行时，内置海量 Cortex-M 器件库，支持 CMSIS-Pack / `.flm` 导入、原生 Arm APv2 与 Flash 软件断点。
-- **面向 AI 的安全硬件调试**：原生支持 **MCP** 与 **ACP**，让 Claude Code、Cursor、Codex、VS Code 等智能体直接协同查现场、看时间线，高危操作由桌面端人工审批并支持一键急停。
+**协议与后端共性**：同一套 **ProbeX V2.0** 协议覆盖 USB / 以太网 / Wi-Fi，支持采样间隙交织 RTT/内存与探针硬件时间戳（AG32 FPGA `0.00 ns` 抖动）；共享 [`probex-backend`](https://github.com/probex-embedded/probex-backend)（Rust/WASM）同时驱动桌面端、VS Code 插件与免安装 **WebUSB**，并原生提供受控 **MCP / ACP** 协同调试。
 
-> **60 秒把手头常见开发板变成全能调试器**：从 [Releases](https://github.com/probex-embedded/probex-firmware/releases) 下载 `ProbeX-Pico2-RP2350.uf2` 或 `ProbeX-Pico1-RP2040.uf2`，按住 **BOOTSEL** 插入 **RP2350（Pico 2）或 RP2040（Pico 1）** 拖入 UF2（仅接 3 根线 `GND`、`GP3 → SWDIO`、`GP4 → SWCLK`），或刷入现成的 **NXP MCU-Link Base PA6（`LPC55S69`）**（USB 高速 + 1.2–5 V `VTref` 电平转换 + 硬件 SWO）即可开箱调试。
+> **60 秒把手头常见开发板变成全能调试器**：从 [Releases](https://github.com/probex-embedded/probex-firmware/releases) 下载 `ProbeX-Pico2-RP2350.uf2` 或 `ProbeX-Pico1-RP2040.uf2`，按住 **BOOTSEL** 插入 **RP2350（Pico 2）或 RP2040（Pico 1）** 拖入 UF2（仅接 3 根线 `GND`、`GP3 → SWDIO`、`GP4 → SWCLK`），或刷入现成的 **NXP MCU-Link Base PA6（`LPC55S69`）**（USB 高速 + 1.2–5 V `VTref` 电平转换 + 9.6 Mbps DMA SWO）即可开箱调试。
 
 ---
 
@@ -48,36 +49,36 @@ Arm SWD、RISC-V JTAG/cJTAG、WCH 专用线、FPGA 下载器、独立 SPI 烧录
 <table>
   <tr>
     <td width="50%" align="center" valign="top">
-      <img src="https://cdn.jsdelivr.net/gh/probex-embedded/.github@97dd8041d0ceaf19d548123f258779e8a74d9f6a/profile/assets/board-hslink-pro.jpg" alt="HSLink Pro 高速 USB 探针" />
+      <img src="https://cdn.jsdelivr.net/gh/probex-embedded/.github@ecd7176f477c9bf491496c3cc8bb8ec20bfc8017/profile/assets/board-hslink-pro.jpg" alt="HSLink Pro 高速 USB 探针" />
       <br /><b>HSLink Pro · akaLink Lite/Pro · HPM53xx EVK</b>（USB 高速 HS）
       <br /><sub>全 6 种调试协议 · Raw JTAG <b>3.48 MB/s</b> · SWD <b>2.32 MB/s</b> · 采样 <b>381 kSa/s</b></sub>
     </td>
     <td width="50%" align="center" valign="top">
-      <img src="https://cdn.jsdelivr.net/gh/probex-embedded/.github@97dd8041d0ceaf19d548123f258779e8a74d9f6a/profile/assets/board-mculink-pa6.jpg" alt="NXP MCU-Link Base PA6 LPC55S69 探针" />
+      <img src="https://cdn.jsdelivr.net/gh/probex-embedded/.github@ecd7176f477c9bf491496c3cc8bb8ec20bfc8017/profile/assets/board-mculink-pa6.jpg" alt="NXP MCU-Link Base PA6 LPC55S69 探针" />
       <br /><b>NXP MCU-Link Base PA6（LPC55S69 双核）</b>（USB 高速 HS）
       <br /><sub>1.2–5 V <code>VTref</code> 电平转换 · SWD <b>2.05 MB/s</b> · <b>326 kSa/s</b> · 9.6M DMA SWO · UF2 升级</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center" valign="top">
-      <img src="https://cdn.jsdelivr.net/gh/probex-embedded/.github@97dd8041d0ceaf19d548123f258779e8a74d9f6a/profile/assets/board-pico2.jpg" alt="Raspberry Pi Pico 2 RP2350 探针" />
+      <img src="https://cdn.jsdelivr.net/gh/probex-embedded/.github@ecd7176f477c9bf491496c3cc8bb8ec20bfc8017/profile/assets/board-pico2.jpg" alt="Raspberry Pi Pico 2 RP2350 探针" />
       <br /><b>Raspberry Pi Pico 2（RP2350）</b>（USB 全速 FS · 30 元级入门）
       <br /><sub>BOOTSEL 拖入 UF2 · 全 6 协议 + UART · <b>1.069 MB/s</b> · <b>250 kSa/s</b> 零丢包</sub>
     </td>
     <td width="50%" align="center" valign="top">
-      <img src="https://cdn.jsdelivr.net/gh/probex-embedded/.github@97dd8041d0ceaf19d548123f258779e8a74d9f6a/profile/assets/board-rp2040.jpg" alt="Raspberry Pi Pico 1 RP2040 探针" />
+      <img src="https://cdn.jsdelivr.net/gh/probex-embedded/.github@ecd7176f477c9bf491496c3cc8bb8ec20bfc8017/profile/assets/board-rp2040.jpg" alt="Raspberry Pi Pico 1 RP2040 探针" />
       <br /><b>Raspberry Pi Pico 1 / RP2040</b>（USB 全速 FS · 20 元级超低门槛）
       <br /><sub>BOOTSEL 拖入 UF2 · 全 6 协议（25 MHz PIO）+ UART · <b>247–285 kSa/s</b> 零丢包</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center" valign="top">
-      <img src="https://cdn.jsdelivr.net/gh/probex-embedded/.github@97dd8041d0ceaf19d548123f258779e8a74d9f6a/profile/assets/board-ethernet.jpg" alt="HPM5E00EVK 千兆以太网探针" />
+      <img src="https://cdn.jsdelivr.net/gh/probex-embedded/.github@ecd7176f477c9bf491496c3cc8bb8ec20bfc8017/profile/assets/board-ethernet.jpg" alt="HPM5E00EVK 千兆以太网探针" />
       <br /><b>HPM5E00EVK（ENET0 + USB）</b>（千兆以太网）
       <br /><sub><b>50 MHz JTAG</b>：USB <b>2.95 MB/s</b> · TCP <b>2.44 MB/s</b> · <b>708 kSa/s</b> · <b>403 µs</b> 快照</sub>
     </td>
     <td width="50%" align="center" valign="top">
-      <img src="https://cdn.jsdelivr.net/gh/probex-embedded/.github@97dd8041d0ceaf19d548123f258779e8a74d9f6a/profile/assets/board-esp32c6.jpg" alt="ESP32-C6-DevKitC-1 Wi-Fi 6 探针" />
+      <img src="https://cdn.jsdelivr.net/gh/probex-embedded/.github@ecd7176f477c9bf491496c3cc8bb8ec20bfc8017/profile/assets/board-esp32c6.jpg" alt="ESP32-C6-DevKitC-1 Wi-Fi 6 探针" />
       <br /><b>ESP32-C6-DevKitC-1</b>（Wi-Fi 6 + BLE）
       <br /><sub>Wi-Fi 20 MHz SWD：读 <b>1,028 KiB/s</b> · 写 <b>1,048 KiB/s</b> · 采样 &amp; RTT</sub>
     </td>
@@ -110,7 +111,7 @@ Arm SWD、RISC-V JTAG/cJTAG、WCH 专用线、FPGA 下载器、独立 SPI 烧录
 
 | 目标类别 | 支持协议 / 接口 | 核心能力与典型场景 |
 | --- | --- | --- |
-| **Arm Cortex-M** | `SWD` · `JTAG` · `APv2` · `SWO` | 内置 7,193 条可烧录记录（16k+ 可检索器件）、**VS Code 与 Keil µVision 5 原生插件**（实时变量波形 / SystemView 调度时间线 / 异构多核 / HardFault 穿透 / EVR / RTX / RP2350 ETM 跟踪）、CMSIS-Pack/FLM、Flash 软件断点、SEGGER RTT |
+| **Arm Cortex-M** | `SWD` · `JTAG` · `APv1/APv2` · `SWO` | 多厂商内置 Flash 算法与 CMSIS-Pack/FLM、**VS Code 与 Keil µVision 5 原生插件**（实时波形 / SystemView / 异构多核 / HardFault 穿透 / EVR / RTX / RP2350 ETM）、Flash 软件断点、SEGGER RTT |
 | **RISC-V** | `4-wire JTAG` · `2-wire cJTAG (OScan1)` | **VS Code 原生插件**与 **ProbeX Insight** 源码级调试、多核 / 多 Hart、SystemView 实时时间线与 RTOS 任务栈回溯、Flash 软件断点、高速 SEGGER RTT、高达 708 kSa/s 连续采样 |
 | **WCH 青稞 (QingKe)** | `单线 SDI` · `两线 RVSWD` | CH32 系列调试与烧录，支持会话内 `SDI → RVSWD` 动态切换 |
 | **FPGA 与原始扫描** | `Raw JTAG` · `Raw cJTAG` · `Vivado XVC` | 多厂商 FPGA 位流加载、自定义 TAP 链、独立 FPGA 烧录器与 `openFPGALoader` 适配 |
@@ -124,11 +125,11 @@ Arm SWD、RISC-V JTAG/cJTAG、WCH 专用线、FPGA 下载器、独立 SPI 烧录
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="https://cdn.jsdelivr.net/gh/probex-embedded/.github@97dd8041d0ceaf19d548123f258779e8a74d9f6a/profile/assets/probex-benchmarks.svg" alt="ProbeX 实测吞吐与采样基准" />
+      <img src="https://cdn.jsdelivr.net/gh/probex-embedded/.github@ecd7176f477c9bf491496c3cc8bb8ec20bfc8017/profile/assets/probex-benchmarks.svg" alt="ProbeX 实测吞吐与采样基准" />
       <br /><sub><b>实测 USB V2.0 吞吐</b>：Raw JTAG 3.48 MB/s · SWD 2.32 MB/s · 不停机采样 381k/s · Arm 快照 518 µs</sub>
     </td>
     <td width="50%" align="center">
-      <img src="https://cdn.jsdelivr.net/gh/probex-embedded/.github@97dd8041d0ceaf19d548123f258779e8a74d9f6a/profile/assets/probex-ecosystem.svg" alt="ProbeX 全栈架构与 AI 协同调试" />
+      <img src="https://cdn.jsdelivr.net/gh/probex-embedded/.github@ecd7176f477c9bf491496c3cc8bb8ec20bfc8017/profile/assets/probex-ecosystem.svg" alt="ProbeX 全栈分层架构与工具集成" />
       <br /><sub><b>全栈开放生态</b>：Insight · VS Code · Keil MDK · Host Tools · <code>probex-backend</code> · 可移植固件</sub>
     </td>
   </tr>
@@ -144,7 +145,7 @@ Arm SWD、RISC-V JTAG/cJTAG、WCH 专用线、FPGA 下载器、独立 SPI 烧录
 | --- | --- | --- |
 | [**probex-firmware**](https://github.com/probex-embedded/probex-firmware) | 开源 ProbeX 协议 & 可移植 USB 探针固件 | 为 HSLink Pro / akaLink Lite & Pro / HPM53xx / **MCU-Link Base PA6** / **RP2350 (Pico 2)** / **RP2040 (Pico 1)** / **AGM AG32** 刷入固件，或移植 C11 核心到自研 MCU |
 | [**probex-firmware-esp**](https://github.com/probex-embedded/probex-firmware-esp) | Wi-Fi 探针固件（ESP32-C6） | 无线调试与外设探针（TCP 7799），Wi-Fi SWD 实测 **1,028 / 1,048 KiB/s**，支持定时采样与 RTT |
-| [**probex-backend**](https://github.com/probex-embedded/probex-backend) | 共享 Rust / WASM 调试后端 | 13 个分层 Crate 同时支撑 Host Tools 与 Insight：7,193 条 Cortex-M 器件目录、CMSIS-Pack/FLM、APv2、Flash 断点 |
+| [**probex-backend**](https://github.com/probex-embedded/probex-backend) | 共享 Rust / WASM 调试后端 | 13 个分层 Crate 同时支撑 Host Tools 与 Insight：多厂商 Flash 烧录、CMSIS-Pack/FLM、APv1/APv2、Flash 软断点与指令步过 |
 | [**probex-host-tools**](https://github.com/probex-embedded/probex-host-tools) | 跨平台全能上位机套件 | Desktop（USB/TCP + 全网口扫描 + 交互引脚图）、CLI、GDB Server、`probex-mcp`、`probexd` 与独立 **FPGA / SPI NOR** 烧录器 |
 | [**probex-insight**](https://github.com/probex-embedded/probex-insight) | 现代化 ELF 调试工作台（Desktop + WebUI） | Arm Cortex-M / RISC-V / WCH 源码调试、SignalWave 200 kHz 波形、RTOS/SystemView、GDB `vFlash`、WebUSB/WASM 与内置 MCP |
 | [**probex-debug-vsc-plugin**](https://github.com/probex-embedded/probex-debug-vsc-plugin) | VS Code 原生调试插件（Windows / Linux / macOS） | 零 GDB 调试 Cortex-M 与 RISC-V：探针定时示波器、被动无损 Attach、RTT、SWO/ITM、SystemView 实时时间线、异构多核与 VS Code LM / ACP 只读 AI 协作 |
