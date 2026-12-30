@@ -1,116 +1,92 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="370" viewBox="0 0 640 370" role="img" aria-labelledby="eco-title">
-  <title id="eco-title">ProbeX Full-Stack Architecture &amp; AI-Native MCP Ecosystem</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="370" viewBox="0 0 640 370" role="img" aria-labelledby="eco-en-title">
+  <title id="eco-en-title">ProbeX Full-Stack Architecture and IDE Integrations</title>
   <defs>
-    <linearGradient id="eco-bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#07111d"/>
-      <stop offset="100%" stop-color="#0b1b2d"/>
-    </linearGradient>
-    <linearGradient id="proto-bar" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#0d3440"/>
-      <stop offset="55%" stop-color="#0e2f42"/>
-      <stop offset="100%" stop-color="#0c253a"/>
-    </linearGradient>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+    </style>
   </defs>
 
-  <rect width="640" height="370" rx="14" fill="url(#eco-bg)" stroke="#1e354d" stroke-width="1.5"/>
+  <rect x="0.5" y="0.5" width="639" height="369" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
 
-  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
-    <!-- Header -->
-    <text x="24" y="34" fill="#f8fafc" font-size="16" font-weight="700">Full-Stack Architecture, IDEs &amp; AI-Native Debugging</text>
-    <text x="24" y="53" fill="#8ea4be" font-size="11.2">ELF Workbench, Native VS Code &amp; Keil MDK, Shared Rust/WASM Backend &amp; Firmware</text>
+  <text x="22" y="31" class="sans" fill="#1f2328" font-size="15.5" font-weight="700">Full-Stack Architecture &amp; Tool Integrations</text>
+  <text x="22" y="49" class="sans" fill="#57606a" font-size="11.2">Native IDE plugins · Desktop/WebUSB workbench · Shared Rust/WASM backend · Portable firmware</text>
 
-    <rect x="484" y="20" width="132" height="24" rx="12" fill="#38f2cf" fill-opacity="0.11" stroke="#38f2cf" stroke-opacity="0.38"/>
-    <text x="550" y="36" text-anchor="middle" fill="#5eead4" font-size="11" font-weight="700">Zero IDE Lock-In</text>
+  <rect x="520" y="18" width="98" height="22" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+  <text x="569" y="33" text-anchor="middle" class="mono" fill="#57606a" font-size="10.2" font-weight="600">BSD-3-Clause</text>
 
-    <line x1="24" y1="68" x2="616" y2="68" stroke="#1e354d" stroke-width="1"/>
+  <line x1="22" y1="62" x2="618" y2="62" stroke="#d8dee4" stroke-width="1"/>
 
-    <!-- Tier 1: Applications, IDEs & AI (5 balanced cards: 5*112 + 4*8 = 592px) -->
-    <text x="24" y="86" fill="#7dd3fc" font-size="10.5" font-weight="700" letter-spacing="0.8">01 · Workbenches, Native IDE Plugins, Host Suite &amp; AI Agents</text>
+  <text x="22" y="80" class="mono" fill="#57606a" font-size="10" font-weight="700" letter-spacing="0.5">FRONTENDS &amp; IDES</text>
+  <g transform="translate(22, 88)">
+    <rect x="0" y="0" width="112" height="58" rx="4" fill="#f6f8fa" stroke="#c8d1da"/>
+    <text x="56" y="21" text-anchor="middle" class="sans" fill="#1f2328" font-size="11.5" font-weight="700">ProbeX Insight</text>
+    <text x="56" y="36" text-anchor="middle" class="sans" fill="#1f5f8b" font-size="9.5">Desktop · WebUSB</text>
+    <text x="56" y="50" text-anchor="middle" class="mono" fill="#57606a" font-size="8.8">DWARF · Scope · RTOS</text>
 
-    <g transform="translate(24, 94)">
-      <!-- Insight -->
-      <rect x="0" y="0" width="112" height="62" rx="9" fill="#0d2034" stroke="#244668"/>
-      <line x1="14" y1="0.75" x2="98" y2="0.75" stroke="#38bdf8" stroke-opacity="0.75" stroke-width="1.8" stroke-linecap="round"/>
-      <text x="56" y="22" text-anchor="middle" fill="#f8fafc" font-size="11.2" font-weight="700">ProbeX Insight</text>
-      <text x="56" y="38" text-anchor="middle" fill="#7dd3fc" font-size="9.2">Desktop · WebUSB</text>
-      <text x="56" y="52" text-anchor="middle" fill="#8ea4be" font-size="8.8">DWARF · Scope · RTOS</text>
+    <rect x="121" y="0" width="112" height="58" rx="4" fill="#f6f8fa" stroke="#c8d1da"/>
+    <text x="177" y="21" text-anchor="middle" class="sans" fill="#1f2328" font-size="11.5" font-weight="700">VS Code Ext</text>
+    <text x="177" y="36" text-anchor="middle" class="sans" fill="#1f5f8b" font-size="9.5">Zero GDB · Native</text>
+    <text x="177" y="50" text-anchor="middle" class="mono" fill="#57606a" font-size="8.8">Wave · SystemView</text>
 
-      <!-- VS Code -->
-      <rect x="120" y="0" width="112" height="62" rx="9" fill="#0d2034" stroke="#285078"/>
-      <line x1="134" y1="0.75" x2="218" y2="0.75" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/>
-      <text x="176" y="22" text-anchor="middle" fill="#f8fafc" font-size="11.2" font-weight="700">VS Code Plugin</text>
-      <text x="176" y="38" text-anchor="middle" fill="#7dd3fc" font-size="9.2">Zero GDB · Multi-OS</text>
-      <text x="176" y="52" text-anchor="middle" fill="#8ea4be" font-size="8.8">Wave · SystemView</text>
+    <rect x="242" y="0" width="112" height="58" rx="4" fill="#f6f8fa" stroke="#c8d1da"/>
+    <text x="298" y="21" text-anchor="middle" class="sans" fill="#1f2328" font-size="11.5" font-weight="700">Keil MDK</text>
+    <text x="298" y="36" text-anchor="middle" class="sans" fill="#1f5f8b" font-size="9.5">Native AGDI</text>
+    <text x="298" y="50" text-anchor="middle" class="mono" fill="#57606a" font-size="8.8">Wave · EVR · ETM</text>
 
-      <!-- Keil MDK -->
-      <rect x="240" y="0" width="112" height="62" rx="9" fill="#0d2034" stroke="#285078"/>
-      <line x1="254" y1="0.75" x2="338" y2="0.75" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/>
-      <text x="296" y="22" text-anchor="middle" fill="#f8fafc" font-size="11.2" font-weight="700">Keil MDK Plugin</text>
-      <text x="296" y="38" text-anchor="middle" fill="#7dd3fc" font-size="9.2">Native µVision 5</text>
-      <text x="296" y="52" text-anchor="middle" fill="#8ea4be" font-size="8.8">Wave · EVR · ETM</text>
+    <rect x="363" y="0" width="112" height="58" rx="4" fill="#f6f8fa" stroke="#c8d1da"/>
+    <text x="419" y="21" text-anchor="middle" class="sans" fill="#1f2328" font-size="11.5" font-weight="700">Host Tools</text>
+    <text x="419" y="36" text-anchor="middle" class="sans" fill="#1d6f63" font-size="9.5">Desktop · CLI · GDB</text>
+    <text x="419" y="50" text-anchor="middle" class="mono" fill="#57606a" font-size="8.8">FPGA · SPI NOR</text>
 
-      <!-- Host Tools -->
-      <rect x="360" y="0" width="112" height="62" rx="9" fill="#0c1d30" stroke="#1e3c58"/>
-      <line x1="374" y1="0.75" x2="458" y2="0.75" stroke="#2dd4bf" stroke-opacity="0.8" stroke-width="1.8" stroke-linecap="round"/>
-      <text x="416" y="22" text-anchor="middle" fill="#f1f5f9" font-size="11.2" font-weight="700">Host Tools</text>
-      <text x="416" y="38" text-anchor="middle" fill="#5eead4" font-size="9.2">Desktop · CLI · GDB</text>
-      <text x="416" y="52" text-anchor="middle" fill="#8ea4be" font-size="8.8">FPGA · SPI NOR</text>
-
-      <!-- AI MCP / ACP -->
-      <rect x="480" y="0" width="112" height="62" rx="9" fill="#0c1d30" stroke="#1e3c58"/>
-      <line x1="494" y1="0.75" x2="578" y2="0.75" stroke="#93c5fd" stroke-opacity="0.8" stroke-width="1.8" stroke-linecap="round"/>
-      <text x="536" y="22" text-anchor="middle" fill="#f1f5f9" font-size="11.2" font-weight="700">AI (MCP / ACP)</text>
-      <text x="536" y="38" text-anchor="middle" fill="#93c5fd" font-size="8.8">Claude/Cursor/Codex</text>
-      <text x="536" y="52" text-anchor="middle" fill="#8ea4be" font-size="8.8">29 Tools · E-stop</text>
-    </g>
-
-    <!-- Connectors Tier 1 -> Tier 2 -->
-    <g stroke="#38bdf8" stroke-opacity="0.52" stroke-width="1.5" fill="none">
-      <line x1="80" y1="156" x2="80" y2="174"/>
-      <line x1="200" y1="156" x2="200" y2="174"/>
-      <line x1="320" y1="156" x2="320" y2="174"/>
-      <line x1="440" y1="156" x2="440" y2="174"/>
-      <line x1="560" y1="156" x2="560" y2="174"/>
-    </g>
-
-    <!-- Tier 2: Shared Backend & Open Protocol -->
-    <g transform="translate(24, 174)">
-      <rect x="0" y="0" width="592" height="52" rx="10" fill="url(#proto-bar)" stroke="#38f2cf" stroke-opacity="0.6" stroke-width="1.3"/>
-      <text x="16" y="21" fill="#38f2cf" font-size="12" font-weight="800">02 · Open ProbeX V2.0 Protocol · probex-backend (Rust / WASM) · probexd</text>
-      <text x="16" y="40" fill="#cbd5e1" font-size="9.8">USB / Ethernet / Wi-Fi · 7,193 Flash &amp; 16k+ Device Catalog · OpenOCD / probe-rs / openFPGALoader</text>
-    </g>
-
-    <!-- Connectors Tier 2 -> Tier 3 -->
-    <g fill="#38f2cf" fill-opacity="0.7" stroke="#38f2cf" stroke-opacity="0.55" stroke-width="1.5">
-      <line x1="320" y1="226" x2="320" y2="242"/>
-      <polygon points="316,240 324,240 320,246" stroke="none"/>
-    </g>
-
-    <!-- Tier 3: Portable C11 Firmware & Hardware Targets -->
-    <text x="24" y="260" fill="#5eead4" font-size="10.5" font-weight="700" letter-spacing="0.8">03 · Portable Probe Firmware &amp; Multi-Target Interfaces</text>
-
-    <g transform="translate(24, 268)">
-      <rect x="0" y="0" width="140" height="48" rx="8" fill="#0c2230" stroke="#1f4d58"/>
-      <text x="70" y="21" text-anchor="middle" fill="#f1f5f9" font-size="12" font-weight="700">Arm Cortex-M</text>
-      <text x="70" y="37" text-anchor="middle" fill="#5eead4" font-size="9.8">SWD · JTAG · APv2 · SWO</text>
-
-      <rect x="150" y="0" width="140" height="48" rx="8" fill="#0c1f33" stroke="#1f4366"/>
-      <text x="220" y="21" text-anchor="middle" fill="#f1f5f9" font-size="12" font-weight="700">RISC-V SoC</text>
-      <text x="220" y="37" text-anchor="middle" fill="#7dd3fc" font-size="9.8">JTAG · 2-wire cJTAG</text>
-
-      <rect x="300" y="0" width="140" height="48" rx="8" fill="#0c1d30" stroke="#233d56"/>
-      <text x="370" y="21" text-anchor="middle" fill="#f1f5f9" font-size="12" font-weight="700">WCH QingKe</text>
-      <text x="370" y="37" text-anchor="middle" fill="#93c5fd" font-size="9.8">1-wire SDI · RVSWD</text>
-
-      <rect x="450" y="0" width="142" height="48" rx="8" fill="#171b24" stroke="#5c471e"/>
-      <text x="521" y="21" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">FPGA / SPI / IO</text>
-      <text x="521" y="37" text-anchor="middle" fill="#fcd34d" font-size="9.8">NOR Flash · RTT · GPIO</text>
-    </g>
-
-    <!-- Supported Boards Footer -->
-    <rect x="24" y="326" width="592" height="28" rx="6" fill="#0c1d30" stroke="#1e354d"/>
-    <text x="320" y="344" text-anchor="middle" fill="#8ea4be" font-size="8.8">
-      Probes: <tspan fill="#e2e8f0" font-weight="600">HSLink/akaLink</tspan> · <tspan fill="#e2e8f0" font-weight="600">HPM53xx</tspan> · <tspan fill="#7dd3fc" font-weight="700">MCU-Link PA6</tspan> · <tspan fill="#38f2cf" font-weight="700">RP2350</tspan> · <tspan fill="#38f2cf" font-weight="700">RP2040</tspan> · <tspan fill="#fcd34d" font-weight="600">AG32</tspan> · <tspan fill="#e2e8f0" font-weight="600">HPM5E00 (Eth)</tspan> · <tspan fill="#e2e8f0" font-weight="600">ESP32-C6 (Wi-Fi)</tspan>
-    </text>
+    <rect x="484" y="0" width="112" height="58" rx="4" fill="#f6f8fa" stroke="#c8d1da"/>
+    <text x="540" y="21" text-anchor="middle" class="sans" fill="#1f2328" font-size="11.5" font-weight="700">AI (MCP / ACP)</text>
+    <text x="540" y="36" text-anchor="middle" class="mono" fill="#57606a" font-size="8.8">Claude/Cursor/Codex</text>
+    <text x="540" y="50" text-anchor="middle" class="sans" fill="#57606a" font-size="9">29 Tools · Guarded</text>
   </g>
+
+  <g stroke="#8c959f" stroke-width="1.2">
+    <line x1="78" y1="146" x2="78" y2="168"/>
+    <line x1="199" y1="146" x2="199" y2="168"/>
+    <line x1="320" y1="146" x2="320" y2="168"/>
+    <line x1="441" y1="146" x2="441" y2="168"/>
+    <line x1="562" y1="146" x2="562" y2="168"/>
+  </g>
+
+  <g transform="translate(22, 168)">
+    <rect x="0" y="0" width="596" height="54" rx="4" fill="#eef5fa" stroke="#9ab7ce" stroke-width="1.2"/>
+    <text x="16" y="21" class="sans" fill="#1f5f8b" font-size="12" font-weight="700">ProbeX V2.0 Protocol · probex-backend (Rust / WASM) · probexd Shared Daemon</text>
+    <text x="16" y="40" class="sans" fill="#425466" font-size="10.2">USB / Ethernet / Wi-Fi · CMSIS-Pack / FLM · OpenOCD / probe-rs / openFPGALoader</text>
+  </g>
+
+  <line x1="320" y1="222" x2="320" y2="242" stroke="#8c959f" stroke-width="1.2"/>
+  <polygon points="316,240 324,240 320,246" fill="#57606a"/>
+
+  <text x="22" y="258" class="mono" fill="#57606a" font-size="10" font-weight="700" letter-spacing="0.5">PORTABLE C11 FIRMWARE &amp; TARGET INTERFACES</text>
+  <g transform="translate(22, 266)">
+    <rect x="0" y="0" width="142" height="46" rx="4" fill="#ffffff" stroke="#c8d1da"/>
+    <rect x="0" y="0" width="142" height="3" rx="1.5" fill="#1d6f63"/>
+    <text x="71" y="21" text-anchor="middle" class="sans" fill="#1f2328" font-size="11.8" font-weight="700">Arm Cortex-M</text>
+    <text x="71" y="36" text-anchor="middle" class="mono" fill="#57606a" font-size="8.9">SWD · JTAG · APv1/v2 · SWO</text>
+
+    <rect x="151" y="0" width="142" height="46" rx="4" fill="#ffffff" stroke="#c8d1da"/>
+    <rect x="151" y="0" width="142" height="3" rx="1.5" fill="#1f5f8b"/>
+    <text x="222" y="21" text-anchor="middle" class="sans" fill="#1f2328" font-size="11.8" font-weight="700">RISC-V SoC</text>
+    <text x="222" y="36" text-anchor="middle" class="mono" fill="#57606a" font-size="9.2">JTAG · 2-wire cJTAG</text>
+
+    <rect x="302" y="0" width="142" height="46" rx="4" fill="#ffffff" stroke="#c8d1da"/>
+    <rect x="302" y="0" width="142" height="3" rx="1.5" fill="#c97a16"/>
+    <text x="373" y="21" text-anchor="middle" class="sans" fill="#1f2328" font-size="11.8" font-weight="700">WCH QingKe</text>
+    <text x="373" y="36" text-anchor="middle" class="mono" fill="#57606a" font-size="9.2">1-wire SDI · RVSWD</text>
+
+    <rect x="453" y="0" width="143" height="46" rx="4" fill="#ffffff" stroke="#c8d1da"/>
+    <rect x="453" y="0" width="143" height="3" rx="1.5" fill="#4b6475"/>
+    <text x="524" y="21" text-anchor="middle" class="sans" fill="#1f2328" font-size="11.8" font-weight="700">FPGA / SPI / IO</text>
+    <text x="524" y="36" text-anchor="middle" class="mono" fill="#57606a" font-size="9.2">NOR Flash · RTT · GPIO</text>
+  </g>
+
+  <rect x="22" y="324" width="596" height="28" rx="4" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="320" y="342" text-anchor="middle" class="mono" fill="#57606a" font-size="9">
+    Hardware: HSLink / akaLink · HPM53xx · MCU-Link PA6 · RP2350 · RP2040 · AG32 · HPM5E00 (Eth) · ESP32-C6 (Wi-Fi)
+  </text>
 </svg>

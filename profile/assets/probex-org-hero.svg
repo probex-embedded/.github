@@ -1,226 +1,162 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="hero-title hero-desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="292" viewBox="0 0 1200 292" role="img" aria-labelledby="hero-title hero-desc">
   <title id="hero-title">ProbeX Embedded — Open Debug Platform over USB, Ethernet and Wi-Fi</title>
-  <desc id="hero-desc">One debug probe for Arm, RISC-V, WCH, FPGAs, SPI NOR, native VS Code and Keil MDK IDEs, and AI-native MCP/ACP debugging, connected over USB, Ethernet or Wi-Fi.</desc>
+  <desc id="hero-desc">One open ProbeX V2.0 debug probe and Rust/WASM toolchain for Arm Cortex-M, RISC-V, WCH, FPGAs and SPI NOR over USB, Ethernet and Wi-Fi.</desc>
   <defs>
-    <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#060f1a"/>
-      <stop offset="55%" stop-color="#091728"/>
-      <stop offset="100%" stop-color="#0c1e33"/>
-    </linearGradient>
-    <radialGradient id="glow-core" cx="0.74" cy="0.50" r="0.36">
-      <stop offset="0%" stop-color="#38f2cf" stop-opacity="0.18"/>
-      <stop offset="58%" stop-color="#38bdf8" stop-opacity="0.05"/>
-      <stop offset="100%" stop-color="#060f1a" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glow-brand" cx="0.22" cy="0.36" r="0.28">
-      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.10"/>
-      <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.05"/>
-      <stop offset="100%" stop-color="#060f1a" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="hub-fill" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0d3542"/>
-      <stop offset="100%" stop-color="#08212d"/>
-    </linearGradient>
-    <linearGradient id="hub-border" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#38f2cf"/>
-      <stop offset="100%" stop-color="#38bdf8"/>
-    </linearGradient>
-
-    <!-- Official ProbeX Trace-Prism X Mark Gradients -->
-    <linearGradient id="px-silver" x1="0.2" y1="0" x2="0.8" y2="1">
-      <stop offset="0%" stop-color="#c2c6cf"/>
-      <stop offset="52%" stop-color="#9ca1ad"/>
-      <stop offset="100%" stop-color="#767b86"/>
-    </linearGradient>
-    <linearGradient id="px-amber" x1="0.3" y1="0" x2="0.7" y2="1">
-      <stop offset="0%" stop-color="#fbca3c"/>
-      <stop offset="48%" stop-color="#f2a922"/>
-      <stop offset="100%" stop-color="#dd810a"/>
-    </linearGradient>
-    <linearGradient id="px-pulse" x1="0" y1="0.5" x2="1" y2="0.5">
-      <stop offset="0%" stop-color="#f5c542"/>
-      <stop offset="34%" stop-color="#fae596"/>
-      <stop offset="50%" stop-color="#e0f7fa"/>
-      <stop offset="68%" stop-color="#fae596"/>
-      <stop offset="100%" stop-color="#f5c542"/>
-    </linearGradient>
-    <filter id="px-prism-shadow" x="-15%" y="-15%" width="130%" height="130%">
-      <feDropShadow dx="-8" dy="8" stdDeviation="10" flood-color="#02060d" flood-opacity="0.55"/>
-    </filter>
-
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#94a3b8" stroke-opacity="0.048" stroke-width="1"/>
-    </pattern>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+    </style>
   </defs>
 
-  <!-- Instrument Panel Canvas -->
-  <rect width="1200" height="320" rx="16" fill="url(#bg-grad)"/>
-  <rect width="1200" height="320" rx="16" fill="url(#grid)"/>
-  <rect width="1200" height="320" rx="16" fill="url(#glow-core)"/>
-  <rect width="1200" height="320" rx="16" fill="url(#glow-brand)"/>
-  <rect x="0.75" y="0.75" width="1198.5" height="318.5" rx="15.5" fill="none" stroke="#1e3852" stroke-width="1.5"/>
+  <!-- Crisp Light Datasheet Canvas -->
+  <rect x="0.5" y="0.5" width="1199" height="291" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+  <!-- Subtle technical top bar -->
+  <rect x="1" y="1" width="1198" height="3" rx="1.5" fill="#1f5f8b"/>
 
-  <!-- Subtle Logic Analyzer Clock & PCB Trace Accents -->
-  <g fill="none" stroke="#38f2cf" stroke-opacity="0.11" stroke-width="1.4" stroke-linejoin="round">
-    <path d="M 0 298 H 58 V 287 H 86 V 298 H 114 V 287 H 142 V 298 H 236"/>
-    <circle cx="236" cy="298" r="2.6" fill="#38f2cf" fill-opacity="0.24"/>
-    <path d="M 552 0 V 30 L 570 48 H 584"/>
-    <circle cx="584" cy="48" r="2.6" fill="#38f2cf" fill-opacity="0.22"/>
-  </g>
+  <!-- Left: Brand, Tagline & Spec Strip -->
+  <g>
+    <text x="40" y="38" class="mono" fill="#57606a" font-size="11" font-weight="600" letter-spacing="0.8">PROBEX V2.0  ·  OPEN DEBUG ECOSYSTEM  ·  BSD-3-CLAUSE</text>
 
-  <!-- Left: Brand & Value Proposition -->
-  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
-    <!-- Top Pill -->
-    <rect x="44" y="32" width="396" height="26" rx="13" fill="#0d2236" stroke="#38f2cf" stroke-opacity="0.38" stroke-width="1"/>
-    <circle cx="60" cy="45" r="3.8" fill="#38f2cf"/>
-    <text x="72" y="49" fill="#86f7e2" font-size="11" font-weight="700" letter-spacing="1.05">OPEN PROTOCOL · EMBEDDED DEBUG ECOSYSTEM</text>
+    <!-- Official Vector "Probe" + Light-Tuned Flat Trace-Prism "X" + "Embedded" -->
+    <g transform="translate(0, -14)" aria-label="ProbeX">
+      <path transform="translate(-8, 0)" fill="#1f2328" d="M59.6 116.15V134H47.93V82.19H66.21Q85.79 82.19 85.79 98.7Q85.79 106.5 80.17 111.33Q74.56 116.15 65.16 116.15ZM59.6 91.15V107.3H64.19Q73.51 107.3 73.51 99.13Q73.51 91.15 64.19 91.15ZM113.9 107.3Q111.84 106.18 109.09 106.18Q105.37 106.18 103.27 108.91Q101.18 111.63 101.18 116.33V134H89.76V97H101.18V103.87H101.32Q104.03 96.35 111.08 96.35Q112.89 96.35 113.9 96.78ZM134.05 134.9Q124.8 134.9 119.51 129.72Q114.22 124.53 114.22 115.64Q114.22 106.47 119.71 101.28Q125.2 96.1 134.56 96.1Q143.77 96.1 149.01 101.28Q154.25 106.47 154.25 114.99Q154.25 124.21 148.85 129.56Q143.45 134.9 134.05 134.9ZM134.34 104.84Q130.29 104.84 128.05 107.62Q125.81 110.41 125.81 115.5Q125.81 126.16 134.41 126.16Q142.62 126.16 142.62 115.21Q142.62 104.84 134.34 104.84ZM170.72 129.7H170.58V134H159.16V79.22H170.58V102.56H170.72Q174.95 96.1 182.75 96.1Q189.91 96.1 193.77 101.01Q197.64 105.92 197.64 114.45Q197.64 123.7 193.12 129.3Q188.61 134.9 181.05 134.9Q174.23 134.9 170.72 129.7ZM170.4 114.09V117.88Q170.4 121.46 172.46 123.81Q174.51 126.16 177.73 126.16Q181.63 126.16 183.78 123.14Q185.93 120.12 185.93 114.6Q185.93 110.01 183.96 107.42Q181.99 104.84 178.34 104.84Q174.91 104.84 172.65 107.41Q170.4 109.97 170.4 114.09ZM235.79 118.75H211.65Q212.23 126.81 221.81 126.81Q227.91 126.81 232.54 123.92V132.16Q227.41 134.9 219.2 134.9Q210.24 134.9 205.29 129.94Q200.34 124.97 200.34 116.08Q200.34 106.86 205.69 101.48Q211.04 96.1 218.84 96.1Q226.94 96.1 231.36 100.9Q235.79 105.71 235.79 113.95ZM225.2 111.74Q225.2 103.79 218.77 103.79Q216.02 103.79 214.02 106.07Q212.01 108.35 211.58 111.74Z"/>
 
-    <!-- Brand Wordmark: Pure-Vector "Probe" + Official Vector Trace-Prism "X" (zero OS font-width drift) + "Embedded" -->
-    <g aria-label="ProbeX">
-      <path transform="translate(-3.93, 0)" fill="#f8fafc" d="M59.6 116.15V134H47.93V82.19H66.21Q85.79 82.19 85.79 98.7Q85.79 106.5 80.17 111.33Q74.56 116.15 65.16 116.15ZM59.6 91.15V107.3H64.19Q73.51 107.3 73.51 99.13Q73.51 91.15 64.19 91.15ZM113.9 107.3Q111.84 106.18 109.09 106.18Q105.37 106.18 103.27 108.91Q101.18 111.63 101.18 116.33V134H89.76V97H101.18V103.87H101.32Q104.03 96.35 111.08 96.35Q112.89 96.35 113.9 96.78ZM134.05 134.9Q124.8 134.9 119.51 129.72Q114.22 124.53 114.22 115.64Q114.22 106.47 119.71 101.28Q125.2 96.1 134.56 96.1Q143.77 96.1 149.01 101.28Q154.25 106.47 154.25 114.99Q154.25 124.21 148.85 129.56Q143.45 134.9 134.05 134.9ZM134.34 104.84Q130.29 104.84 128.05 107.62Q125.81 110.41 125.81 115.5Q125.81 126.16 134.41 126.16Q142.62 126.16 142.62 115.21Q142.62 104.84 134.34 104.84ZM170.72 129.7H170.58V134H159.16V79.22H170.58V102.56H170.72Q174.95 96.1 182.75 96.1Q189.91 96.1 193.77 101.01Q197.64 105.92 197.64 114.45Q197.64 123.7 193.12 129.3Q188.61 134.9 181.05 134.9Q174.23 134.9 170.72 129.7ZM170.4 114.09V117.88Q170.4 121.46 172.46 123.81Q174.51 126.16 177.73 126.16Q181.63 126.16 183.78 123.14Q185.93 120.12 185.93 114.6Q185.93 110.01 183.96 107.42Q181.99 104.84 178.34 104.84Q174.91 104.84 172.65 107.41Q170.4 109.97 170.4 114.09ZM235.79 118.75H211.65Q212.23 126.81 221.81 126.81Q227.91 126.81 232.54 123.92V132.16Q227.41 134.9 219.2 134.9Q210.24 134.9 205.29 129.94Q200.34 124.97 200.34 116.08Q200.34 106.86 205.69 101.48Q211.04 96.1 218.84 96.1Q226.94 96.1 231.36 100.9Q235.79 105.71 235.79 113.95ZM225.2 111.74Q225.2 103.79 218.77 103.79Q216.02 103.79 214.02 106.07Q212.01 108.35 211.58 111.74Z"/>
-
-      <!-- Pure-Vector Trace-Prism X Mark (locked 9.8px gap after 'e', optical cap-height y=77.4..136.6) -->
-      <g transform="translate(216.0, 54.3) scale(0.103)">
-        <!-- Left Brushed-Silver Chevron (>) -->
-        <path d="M 266 224 H 372 Q 395 224 408 245 L 552 482 Q 568 511 552 540 L 408 778 Q 395 799 372 799 H 266 Q 241 799 255 776 L 417 511 L 255 247 Q 241 224 266 224 Z" fill="url(#px-silver)"/>
-        <path d="M 278 243 H 366 Q 383 243 394 260 L 502 438" fill="none" stroke="#e5e7eb" stroke-opacity="0.72" stroke-width="8" stroke-linecap="round"/>
-
-        <!-- Right Oscilloscope-Amber Chevron (<) overlapping in prism weave -->
-        <path d="M 758 224 H 652 Q 629 224 616 245 L 472 482 Q 456 511 472 540 L 616 778 Q 629 799 652 799 H 758 Q 783 799 769 776 L 607 511 L 769 247 Q 783 224 758 224 Z" fill="url(#px-amber)" filter="url(#px-prism-shadow)"/>
-        <path d="M 746 243 H 658 Q 641 243 630 260 L 498 476" fill="none" stroke="#fef08a" stroke-opacity="0.80" stroke-width="8" stroke-linecap="round"/>
-
-        <!-- Precision Axis Reticle Rings -->
-        <circle cx="512" cy="244" r="14.5" fill="none" stroke="#d4b138" stroke-width="7"/>
-        <circle cx="512" cy="779" r="14.5" fill="none" stroke="#90949e" stroke-width="7"/>
-
+      <!-- Crisp Flat Trace-Prism X Mark (zero glow/shadow) -->
+      <g transform="translate(212.0, 54.3) scale(0.103)">
+        <path d="M 266 224 H 372 Q 395 224 408 245 L 552 482 Q 568 511 552 540 L 408 778 Q 395 799 372 799 H 266 Q 241 799 255 776 L 417 511 L 255 247 Q 241 224 266 224 Z" fill="#4b5563"/>
+        <path d="M 758 224 H 652 Q 629 224 616 245 L 472 482 Q 456 511 472 540 L 616 778 Q 629 799 652 799 H 758 Q 783 799 769 776 L 607 511 L 769 247 Q 783 224 758 224 Z" fill="#d48215"/>
+        <circle cx="512" cy="244" r="14.5" fill="none" stroke="#c27410" stroke-width="8"/>
+        <circle cx="512" cy="779" r="14.5" fill="none" stroke="#6b7280" stroke-width="8"/>
         <!-- Oscilloscope Pulse Trace across Center -->
-        <path d="M 300 512 L 413 512 L 467.5 417.5 L 528 604 L 573.5 466 L 608 512 L 724 512" fill="none" stroke="#060f1a" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M 300 512 L 413 512 L 467.5 417.5 L 528 604 L 573.5 466 L 608 512 L 724 512" fill="none" stroke="url(#px-pulse)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
-
-        <!-- Emerald Breakpoint Trigger Dot -->
-        <circle cx="467.5" cy="417.5" r="28" fill="#060f1a"/>
-        <circle cx="467.5" cy="417.5" r="18.5" fill="#18c993"/>
+        <path d="M 300 512 L 413 512 L 467.5 417.5 L 528 604 L 573.5 466 L 608 512 L 724 512" fill="none" stroke="#ffffff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 300 512 L 413 512 L 467.5 417.5 L 528 604 L 573.5 466 L 608 512 L 724 512" fill="none" stroke="#1f5f8b" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="467.5" cy="417.5" r="28" fill="#ffffff"/>
+        <circle cx="467.5" cy="417.5" r="18" fill="#1d6f63"/>
       </g>
     </g>
 
-    <text x="316" y="134" fill="#94a3b8" font-size="29" font-weight="600" letter-spacing="-0.5">Embedded</text>
+    <text x="312" y="120" class="sans" fill="#57606a" font-size="28" font-weight="600" letter-spacing="-0.4">Embedded</text>
 
     <!-- Tagline -->
-    <text x="44" y="172" fill="#e2e8f0" font-size="17.5" font-weight="600">One Debug Probe — over USB, Ethernet or Wi-Fi</text>
-    <text x="44" y="197" fill="#8ea4be" font-size="11.4">Open V2.0 · Firmware · <tspan fill="#7dd3fc" font-weight="600">Insight</tspan> · <tspan fill="#7dd3fc" font-weight="600">VS Code</tspan> · <tspan fill="#7dd3fc" font-weight="600">Keil MDK</tspan> · Host Suite · AI MCP</text>
+    <text x="40" y="156" class="sans" fill="#1f2328" font-size="16.5" font-weight="600">Open Debug Probe &amp; Native Toolchain — USB, Ethernet &amp; Wi-Fi</text>
 
-    <!-- 4 KPI Readouts (disciplined 3-hue palette: Mint-Teal, Ice-Blue, Oscilloscope Amber) -->
-    <g transform="translate(44, 226)">
-      <!-- KPI 1 -->
-      <rect x="0" y="0" width="126" height="54" rx="10" fill="#0c1d30" stroke="#1e3852" stroke-width="1"/>
-      <line x1="12" y1="0.75" x2="54" y2="0.75" stroke="#38f2cf" stroke-width="2" stroke-linecap="round"/>
-      <text x="12" y="25" fill="#38f2cf" font-size="15.5" font-weight="800">3.48 MB/s</text>
-      <text x="12" y="42" fill="#8ea4be" font-size="10">Raw JTAG · 2.32M SWD</text>
+    <!-- 3-Row Datasheet Spec Table (zero marketing fluff, zero speed numbers) -->
+    <g transform="translate(40, 174)">
+      <line x1="0" y1="0" x2="504" y2="0" stroke="#d0d7de" stroke-width="1"/>
 
-      <!-- KPI 2 -->
-      <rect x="134" y="0" width="132" height="54" rx="10" fill="#0c1d30" stroke="#1e3852" stroke-width="1"/>
-      <line x1="146" y1="0.75" x2="188" y2="0.75" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
-      <text x="146" y="25" fill="#7dd3fc" font-size="15.5" font-weight="800">708 kSa/s</text>
-      <text x="146" y="42" fill="#8ea4be" font-size="10">Live Memory Capture</text>
+      <text x="0" y="21" class="mono" fill="#57606a" font-size="10.2" font-weight="700">Probe Interface</text>
+      <line x1="112" y1="6" x2="112" y2="26" stroke="#e1e6eb" stroke-width="1"/>
+      <text x="122" y="21" class="sans" fill="#1f2328" font-size="11.2" font-weight="500">SWD · JTAG · cJTAG (OScan1) · SDI · RVSWD · Raw JTAG</text>
 
-      <!-- KPI 3 -->
-      <rect x="274" y="0" width="126" height="54" rx="10" fill="#0c1d30" stroke="#1e3852" stroke-width="1"/>
-      <line x1="286" y1="0.75" x2="328" y2="0.75" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
-      <text x="286" y="25" fill="#fbbf24" font-size="15.5" font-weight="800">6 Debug Links</text>
-      <text x="286" y="42" fill="#8ea4be" font-size="10">SWD · JTAG · cJTAG · SDI</text>
+      <line x1="0" y1="32" x2="504" y2="32" stroke="#eaeef2" stroke-width="1"/>
 
-      <!-- KPI 4 -->
-      <rect x="408" y="0" width="126" height="54" rx="10" fill="#0c1d30" stroke="#1e3852" stroke-width="1"/>
-      <line x1="420" y1="0.75" x2="462" y2="0.75" stroke="#38bdf8" stroke-opacity="0.75" stroke-width="2" stroke-linecap="round"/>
-      <text x="420" y="25" fill="#e2e8f0" font-size="15.5" font-weight="800">MCP &amp; ACP</text>
-      <text x="420" y="42" fill="#8ea4be" font-size="10">AI + Human Safety</text>
+      <text x="0" y="53" class="mono" fill="#57606a" font-size="10.2" font-weight="700">Target Arch</text>
+      <line x1="112" y1="38" x2="112" y2="58" stroke="#e1e6eb" stroke-width="1"/>
+      <text x="122" y="53" class="sans" fill="#1f2328" font-size="11.2" font-weight="500">Cortex-M (ADIv5/v6, APv1/v2) · RISC-V (RV32/64) · WCH · FPGA</text>
+
+      <line x1="0" y1="64" x2="504" y2="64" stroke="#eaeef2" stroke-width="1"/>
+
+      <text x="0" y="85" class="mono" fill="#57606a" font-size="10.2" font-weight="700">Debug &amp; Trace</text>
+      <line x1="112" y1="70" x2="112" y2="90" stroke="#e1e6eb" stroke-width="1"/>
+      <text x="122" y="85" class="sans" fill="#1f2328" font-size="11.2" font-weight="500">Flash SW BP · Live Attach · HW Wave · RTT/SWO · SystemView</text>
+
+      <line x1="0" y1="96" x2="504" y2="96" stroke="#d0d7de" stroke-width="1"/>
     </g>
   </g>
 
-  <!-- Right: Signal Flow Architecture Graphic (uniform dark slate cards + oscilloscope channel indicators) -->
-  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
-    <!-- Left Host & IDE Nodes (5 spacious 44px cards aligned y=30..290, center y=160) -->
-    <g>
-      <!-- 1. ProbeX Insight -->
-      <rect x="594" y="30" width="204" height="44" rx="9" fill="#0d2034" stroke="#244668" stroke-width="1.2"/>
-      <rect x="601" y="38" width="3.5" height="28" rx="1.75" fill="#38bdf8"/>
-      <text x="700" y="49" text-anchor="middle" fill="#f1f5f9" font-size="12.6" font-weight="700">ProbeX Insight</text>
-      <text x="700" y="64" text-anchor="middle" fill="#7dd3fc" font-size="9.8">Desktop · WebUSB · 200k Scope</text>
+  <!-- Right: Technical Block Diagram (Datasheet Schematic Style) -->
+  <g transform="translate(564, 24)">
+    <rect x="0" y="0" width="600" height="244" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+    <text x="16" y="21" class="mono" fill="#57606a" font-size="10" font-weight="700" letter-spacing="0.7">SYSTEM BLOCK DIAGRAM</text>
+    <text x="584" y="21" text-anchor="end" class="mono" fill="#6e7781" font-size="10">HOST  →  PROBE  →  TARGET</text>
+    <line x1="16" y1="30" x2="584" y2="30" stroke="#d8dee4" stroke-width="1"/>
 
-      <!-- 2. VS Code Extension -->
-      <rect x="594" y="84" width="204" height="44" rx="9" fill="#0d2034" stroke="#285078" stroke-width="1.2"/>
-      <rect x="601" y="92" width="3.5" height="28" rx="1.75" fill="#38bdf8"/>
-      <text x="700" y="103" text-anchor="middle" fill="#f8fafc" font-size="12.6" font-weight="700">VS Code Extension</text>
-      <text x="700" y="118" text-anchor="middle" fill="#7dd3fc" font-size="9.8">Zero GDB · Wave · SystemView</text>
+    <!-- Left Column: Host / IDEs (4 crisp boxes) -->
+    <g transform="translate(16, 42)">
+      <rect x="0" y="0" width="184" height="40" rx="4" fill="#ffffff" stroke="#c8d1da" stroke-width="1"/>
+      <rect x="0" y="0" width="3" height="40" rx="1.5" fill="#1f5f8b"/>
+      <text x="12" y="17" class="sans" fill="#1f2328" font-size="11.8" font-weight="600">VS Code &amp; Keil MDK</text>
+      <text x="12" y="32" class="mono" fill="#57606a" font-size="9.5">Native plugins · Zero GDB</text>
 
-      <!-- 3. Keil MDK -->
-      <rect x="594" y="138" width="204" height="44" rx="9" fill="#0d2034" stroke="#285078" stroke-width="1.2"/>
-      <rect x="601" y="146" width="3.5" height="28" rx="1.75" fill="#38bdf8"/>
-      <text x="700" y="157" text-anchor="middle" fill="#f8fafc" font-size="12.6" font-weight="700">Keil MDK (µVision 5)</text>
-      <text x="700" y="172" text-anchor="middle" fill="#7dd3fc" font-size="9.8">Native AGDI · Wave · EVR · ETM</text>
+      <rect x="0" y="49" width="184" height="40" rx="4" fill="#ffffff" stroke="#c8d1da" stroke-width="1"/>
+      <rect x="0" y="49" width="3" height="40" rx="1.5" fill="#1f5f8b"/>
+      <text x="12" y="66" class="sans" fill="#1f2328" font-size="11.8" font-weight="600">ProbeX Insight</text>
+      <text x="12" y="81" class="mono" fill="#57606a" font-size="9.5">Desktop · WebUSB/WASM</text>
 
-      <!-- 4. Host Suite & Open Toolchains -->
-      <rect x="594" y="192" width="204" height="44" rx="9" fill="#0c1d30" stroke="#1e3c58" stroke-width="1.2"/>
-      <rect x="601" y="200" width="3.5" height="28" rx="1.75" fill="#2dd4bf"/>
-      <text x="700" y="211" text-anchor="middle" fill="#e2e8f0" font-size="12.6" font-weight="700">Host Suite &amp; Toolchains</text>
-      <text x="700" y="226" text-anchor="middle" fill="#5eead4" font-size="9.7">CLI · GDB · OpenOCD · probe-rs</text>
+      <rect x="0" y="98" width="184" height="40" rx="4" fill="#ffffff" stroke="#c8d1da" stroke-width="1"/>
+      <rect x="0" y="98" width="3" height="40" rx="1.5" fill="#4b6475"/>
+      <text x="12" y="115" class="sans" fill="#1f2328" font-size="11.8" font-weight="600">Host Suite &amp; Toolchains</text>
+      <text x="12" y="130" class="mono" fill="#57606a" font-size="9.5">CLI · GDB · OpenOCD · probe-rs</text>
 
-      <!-- 5. AI Agents (MCP / ACP) -->
-      <rect x="594" y="246" width="204" height="44" rx="9" fill="#0c1d30" stroke="#1e3c58" stroke-width="1.2"/>
-      <rect x="601" y="254" width="3.5" height="28" rx="1.75" fill="#93c5fd"/>
-      <text x="700" y="265" text-anchor="middle" fill="#e2e8f0" font-size="12.6" font-weight="700">AI Agents (MCP / ACP)</text>
-      <text x="700" y="280" text-anchor="middle" fill="#93c5fd" font-size="9.7">Claude · Cursor · Codex · E-stop</text>
+      <rect x="0" y="147" width="184" height="40" rx="4" fill="#ffffff" stroke="#c8d1da" stroke-width="1"/>
+      <rect x="0" y="147" width="3" height="40" rx="1.5" fill="#4b6475"/>
+      <text x="12" y="164" class="sans" fill="#1f2328" font-size="11.8" font-weight="600">AI Agents (MCP / ACP)</text>
+      <text x="12" y="179" class="mono" fill="#57606a" font-size="9.5">Read-only · Human approval</text>
     </g>
 
-    <!-- Connector Lines: Left -> Hub (100% planar staggered PCB traces) -->
-    <g fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M 798 52 H 813 V 132 H 822" stroke="#38bdf8" stroke-opacity="0.62"/>
-      <path d="M 798 106 H 806 V 146 H 822" stroke="#38bdf8" stroke-opacity="0.76"/>
-      <path d="M 798 160 H 822" stroke="#38bdf8" stroke-opacity="0.82"/>
-      <path d="M 798 214 H 806 V 174 H 822" stroke="#2dd4bf" stroke-opacity="0.68"/>
-      <path d="M 798 268 H 813 V 188 H 822" stroke="#93c5fd" stroke-opacity="0.58"/>
+    <!-- Orthogonal Schematic Traces: Left -> Center -->
+    <g fill="none" stroke="#8c959f" stroke-width="1.25">
+      <path d="M 200 62 H 214 V 114 H 232"/>
+      <path d="M 200 111 H 208 V 128 H 232"/>
+      <path d="M 200 160 H 208 V 144 H 232"/>
+      <path d="M 200 209 H 214 V 158 H 232"/>
+    </g>
+    <g fill="#57606a">
+      <circle cx="232" cy="114" r="2.2"/>
+      <circle cx="232" cy="128" r="2.2"/>
+      <circle cx="232" cy="144" r="2.2"/>
+      <circle cx="232" cy="158" r="2.2"/>
     </g>
 
-    <!-- Center Hub: ProbeX V2.0 Protocol (primary focal anchor) -->
-    <g>
-      <rect x="819" y="99" width="140" height="122" rx="18" fill="none" stroke="#38f2cf" stroke-opacity="0.18" stroke-width="1.5"/>
-      <rect x="822" y="102" width="134" height="116" rx="16" fill="url(#hub-fill)" stroke="url(#hub-border)" stroke-width="2"/>
-      <rect x="830" y="111" width="118" height="22" rx="6" fill="#38f2cf" fill-opacity="0.15"/>
-      <text x="889" y="126" text-anchor="middle" fill="#38f2cf" font-size="9.8" font-weight="800" letter-spacing="0.55">PROBEX V2.0 CORE</text>
-      <text x="889" y="161" text-anchor="middle" fill="#f8fafc" font-size="23" font-weight="800">Probe<tspan fill="#fbbf24">X</tspan></text>
-      <text x="889" y="183" text-anchor="middle" fill="#cbd5e1" font-size="10.5" font-weight="500">USB · Ethernet · Wi-Fi</text>
-      <text x="889" y="201" text-anchor="middle" fill="#5eead4" font-size="9.5" font-weight="600">Primitives · Tunnels · Batch</text>
+    <!-- Center Block: ProbeX V2.0 Protocol & Firmware -->
+    <g transform="translate(232, 78)">
+      <rect x="0" y="0" width="136" height="116" rx="5" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.5"/>
+      <rect x="0.75" y="0.75" width="134.5" height="26" rx="4" fill="#eef5fa"/>
+      <line x1="0" y1="27" x2="136" y2="27" stroke="#c8d8e6" stroke-width="1"/>
+      <text x="68" y="18" text-anchor="middle" class="mono" fill="#1f5f8b" font-size="10.2" font-weight="700">PROBEX V2.0</text>
+
+      <text x="68" y="51" text-anchor="middle" class="sans" fill="#1f2328" font-size="14.5" font-weight="700">Probe Core</text>
+      <text x="68" y="70" text-anchor="middle" class="mono" fill="#57606a" font-size="10">USB · ETH · Wi-Fi</text>
+      <line x1="16" y1="81" x2="120" y2="81" stroke="#eaeef2" stroke-width="1"/>
+      <text x="68" y="96" text-anchor="middle" class="mono" fill="#1d6f63" font-size="9.5" font-weight="600">Batch · Primitives</text>
+      <text x="68" y="109" text-anchor="middle" class="mono" fill="#57606a" font-size="9">HW-Timed Capture</text>
     </g>
 
-    <!-- Connector Lines: Hub -> Targets (100% planar staggered PCB traces) -->
-    <g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M 956 136 H 970 V 70 H 994" stroke="#38f2cf" stroke-opacity="0.78"/>
-      <path d="M 956 152 H 978 V 130 H 994" stroke="#38bdf8" stroke-opacity="0.72"/>
-      <path d="M 956 168 H 978 V 190 H 994" stroke="#f59e0b" stroke-opacity="0.74"/>
-      <path d="M 956 184 H 970 V 250 H 994" stroke="#64748b" stroke-opacity="0.72"/>
+    <!-- Orthogonal Schematic Traces: Center -> Right -->
+    <g fill="none" stroke="#8c959f" stroke-width="1.25">
+      <path d="M 368 114 H 386 V 62 H 404"/>
+      <path d="M 368 128 H 392 V 111 H 404"/>
+      <path d="M 368 144 H 392 V 160 H 404"/>
+      <path d="M 368 158 H 386 V 209 H 404"/>
+    </g>
+    <g fill="#57606a">
+      <circle cx="404" cy="62" r="2.2"/>
+      <circle cx="404" cy="111" r="2.2"/>
+      <circle cx="404" cy="160" r="2.2"/>
+      <circle cx="404" cy="209" r="2.2"/>
     </g>
 
-    <!-- Right Target Nodes (4 balanced 48px cards aligned y=46..274, center y=160) -->
-    <g>
-      <rect x="994" y="46" width="168" height="48" rx="9" fill="#0c2230" stroke="#1f4d58" stroke-width="1.2"/>
-      <rect x="1001" y="55" width="3.5" height="30" rx="1.75" fill="#38f2cf"/>
-      <text x="1081" y="67" text-anchor="middle" fill="#f1f5f9" font-size="13" font-weight="700">Arm &amp; RISC-V</text>
-      <text x="1081" y="83" text-anchor="middle" fill="#5eead4" font-size="10.2">SWD · JTAG · cJTAG · APv2</text>
+    <!-- Right Column: Targets (4 crisp boxes) -->
+    <g transform="translate(404, 42)">
+      <rect x="0" y="0" width="180" height="40" rx="4" fill="#ffffff" stroke="#c8d1da" stroke-width="1"/>
+      <rect x="0" y="0" width="3" height="40" rx="1.5" fill="#1d6f63"/>
+      <text x="12" y="17" class="sans" fill="#1f2328" font-size="11.8" font-weight="600">Arm Cortex-M</text>
+      <text x="12" y="32" class="mono" fill="#57606a" font-size="9.5">SWD · JTAG · APv1/v2 · SWO</text>
 
-      <rect x="994" y="106" width="168" height="48" rx="9" fill="#0c1f33" stroke="#1f4366" stroke-width="1.2"/>
-      <rect x="1001" y="115" width="3.5" height="30" rx="1.75" fill="#38bdf8"/>
-      <text x="1081" y="127" text-anchor="middle" fill="#f1f5f9" font-size="13" font-weight="700">WCH QingKe</text>
-      <text x="1081" y="143" text-anchor="middle" fill="#7dd3fc" font-size="10.2">1-wire SDI · 2-wire RVSWD</text>
+      <rect x="0" y="49" width="180" height="40" rx="4" fill="#ffffff" stroke="#c8d1da" stroke-width="1"/>
+      <rect x="0" y="49" width="3" height="40" rx="1.5" fill="#1f5f8b"/>
+      <text x="12" y="66" class="sans" fill="#1f2328" font-size="11.8" font-weight="600">RISC-V</text>
+      <text x="12" y="81" class="mono" fill="#57606a" font-size="9.5">JTAG · cJTAG · Multi-Hart</text>
 
-      <rect x="994" y="166" width="168" height="48" rx="9" fill="#171b24" stroke="#5c471e" stroke-width="1.2"/>
-      <rect x="1001" y="175" width="3.5" height="30" rx="1.75" fill="#f59e0b"/>
-      <text x="1081" y="187" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">FPGA &amp; SPI NOR</text>
-      <text x="1081" y="203" text-anchor="middle" fill="#fcd34d" font-size="10.2">Bitstream · XVC · Flash</text>
+      <rect x="0" y="98" width="180" height="40" rx="4" fill="#ffffff" stroke="#c8d1da" stroke-width="1"/>
+      <rect x="0" y="98" width="3" height="40" rx="1.5" fill="#c97a16"/>
+      <text x="12" y="115" class="sans" fill="#1f2328" font-size="11.8" font-weight="600">WCH · FPGA · SPI NOR</text>
+      <text x="12" y="130" class="mono" fill="#57606a" font-size="9.5">SDI/RVSWD · XVC · Flash</text>
 
-      <rect x="994" y="226" width="168" height="48" rx="9" fill="#0c1d30" stroke="#233d56" stroke-width="1.2"/>
-      <rect x="1001" y="235" width="3.5" height="30" rx="1.75" fill="#94a3b8"/>
-      <text x="1081" y="247" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">RTT · SWO · GPIO</text>
-      <text x="1081" y="263" text-anchor="middle" fill="#94a3b8" font-size="10.2">Live Logs · HW Trace · IO</text>
+      <rect x="0" y="147" width="180" height="40" rx="4" fill="#ffffff" stroke="#c8d1da" stroke-width="1"/>
+      <rect x="0" y="147" width="3" height="40" rx="1.5" fill="#4b6475"/>
+      <text x="12" y="164" class="sans" fill="#1f2328" font-size="11.8" font-weight="600">RTT · UART · GPIO</text>
+      <text x="12" y="179" class="mono" fill="#57606a" font-size="9.5">Logs · Console · Fixtures</text>
     </g>
   </g>
 </svg>
