@@ -36,7 +36,7 @@
 | **探针侧加速** | 单次 32 寄存器批量读（含 FPU / MVE）· 16 寄存器快照 `518 µs` · 批量安装 FPB · 带快照单步 · 原生 DFP 批处理 | 单次往返抓停机现场（寄存器 + 栈预读 + 3 跳指针）· 16 寄存器快照 `403 µs` · CSR 批读写 · Exact 不重放访存 · 原子复位事务 |
 | **多核与内存** | 单探针同 SWD 按 AP 附加异构多核（如 M85 + M33）· 独立 ELF / 调用栈 / Watch · 多 Bank 保留擦除 · 纯 RAM ELF 调试 | 单探针多 Hart 同调（独立 ELF / 调用栈 / Watch）· SBA / D-Cache 一致性保护 · RAM / Flash XIP / SDRAM 链接布局 |
 | **断点与观察点** | CMSIS-Pack / FLM 烧录 · Flash 软断点（扇区备份/合并写/回读校验 + Thumb 模拟/搬移步过减擦写）· 配对 DWT 观察点 | Flash 软断点（同扇区合并 + 主机推演 / `ProgBuf` 步过减擦写）· 1–4 槽链式触发器（读/写/执行）· 硬件槽满自动补位 |
-| **IDE 与诊断** | [**VS Code**](https://github.com/probex-embedded/probex-debug-vsc-plugin) / [**Keil MDK**](https://github.com/probex-embedded/probex-keil-plugin) / [**Insight**](https://github.com/probex-embedded/probex-insight)（免 GDB）· 无损 Attach · 381 kSa/s 波形 · Keil 网口/Wi-Fi 与免 SWO 波形（MEM-AP）· HardFault 栈穿透 · 不改固件查 RTOS 任务与栈 · 实时 SystemView · RTT / SWO / RP2350 ETM | [**VS Code**](https://github.com/probex-embedded/probex-debug-vsc-plugin) / [**Insight**](https://github.com/probex-embedded/probex-insight)（免 GDB）· 无损 Attach · 最高 708 kSa/s 波形 · 双向 RTT · 不改固件查 RTOS 任务与栈 · 实时 SystemView · 离线 `.probex-dump` 复盘 · HPM SDK 一键 F5 |
+| **IDE 与诊断** | [**VS Code**](https://github.com/probex-embedded/probex-debug-vsc-plugin) / [**Keil MDK**](https://github.com/probex-embedded/probex-keil-plugin) / [**Insight**](https://github.com/probex-embedded/probex-insight)（免 GDB）· 无损 Attach · 381 kSa/s 波形 · Keil 网口/Wi-Fi 与免 SWO 波形（MEM-AP）· HardFault 栈穿透 · 不改固件查 RTOS 任务与栈 · 实时 SystemView · RTT · SWO/ITM 硬件跟踪 · PC 采样 · Keil 片上 ETM 指令跟踪与执行历史回溯 | [**VS Code**](https://github.com/probex-embedded/probex-debug-vsc-plugin) / [**Insight**](https://github.com/probex-embedded/probex-insight)（免 GDB）· 无损 Attach · 最高 708 kSa/s 波形 · 双向 RTT · 不改固件查 RTOS 任务与栈 · 实时 SystemView · 离线 `.probex-dump` 复盘 · HPM SDK 一键 F5 |
 
 **协议与后端共性**：同一套 **ProbeX V2.0** 协议覆盖 USB / 以太网 / Wi-Fi，支持采样间隙交织 RTT/内存与探针硬件时间戳（AG32 FPGA `0.00 ns` 抖动）；共享 [`probex-backend`](https://github.com/probex-embedded/probex-backend)（Rust/WASM）同时驱动桌面端、VS Code 插件与免安装 **WebUSB**，并原生提供受控 **MCP / ACP** 协同调试。
 
@@ -111,7 +111,7 @@
 
 | 目标类别 | 支持协议 / 接口 | 核心能力与典型场景 |
 | --- | --- | --- |
-| **Arm Cortex-M** | `SWD` · `JTAG` · `APv1/APv2` · `SWO` | 多厂商内置 Flash 算法与 CMSIS-Pack/FLM、**VS Code 与 Keil µVision 5 原生插件**（实时波形 / SystemView / 异构多核 / HardFault 穿透 / EVR / RTX / RP2350 ETM）、Flash 软件断点、SEGGER RTT |
+| **Arm Cortex-M** | `SWD` · `JTAG` · `APv1/APv2` · `SWO` | 多厂商内置 Flash 算法与 CMSIS-Pack/FLM、**VS Code 与 Keil µVision 5 原生插件**（实时波形 / SystemView / 异构多核 / HardFault 穿透 / EVR / RTX / Keil 片上 ETM 指令跟踪与执行历史回溯）、Flash 软件断点、SEGGER RTT |
 | **RISC-V** | `4-wire JTAG` · `2-wire cJTAG (OScan1)` | **VS Code 原生插件**与 **ProbeX Insight** 源码级调试、多核 / 多 Hart、SystemView 实时时间线与 RTOS 任务栈回溯、Flash 软件断点、高速 SEGGER RTT、高达 708 kSa/s 连续采样 |
 | **WCH 青稞 (QingKe)** | `单线 SDI` · `两线 RVSWD` | CH32 系列调试与烧录，支持会话内 `SDI → RVSWD` 动态切换 |
 | **FPGA 与原始扫描** | `Raw JTAG` · `Raw cJTAG` · `Vivado XVC` | 多厂商 FPGA 位流加载、自定义 TAP 链、独立 FPGA 烧录器与 `openFPGALoader` 适配 |
@@ -149,7 +149,7 @@
 | [**probex-host-tools**](https://github.com/probex-embedded/probex-host-tools) | 跨平台全能上位机套件 | Desktop（USB/TCP + 全网口扫描 + 交互引脚图）、CLI、GDB Server、`probex-mcp`、`probexd` 与独立 **FPGA / SPI NOR** 烧录器 |
 | [**probex-insight**](https://github.com/probex-embedded/probex-insight) | 现代化 ELF 调试工作台（Desktop + WebUI） | Arm Cortex-M / RISC-V / WCH 源码调试、SignalWave 200 kHz 波形、RTOS/SystemView、GDB `vFlash`、WebUSB/WASM 与内置 MCP |
 | [**probex-debug-vsc-plugin**](https://github.com/probex-embedded/probex-debug-vsc-plugin) | VS Code 原生调试插件（Windows / Linux / macOS） | 零 GDB 调试 Cortex-M 与 RISC-V：探针定时示波器、被动无损 Attach、RTT、SWO/ITM、SystemView 实时时间线、异构多核与 VS Code LM / ACP 只读 AI 协作 |
-| [**probex-keil-plugin**](https://github.com/probex-embedded/probex-keil-plugin) | Keil MDK（µVision 5）原生调试插件 | Windows 安装包、中英文手册与示例：支持 USB / 网络探针的 Cortex-M Flash & RAM 调试、Attach、Live Watch、Logic Analyzer 波形、Event Recorder/RTX 与 RP2350 ETM 指令历史 |
+| [**probex-keil-plugin**](https://github.com/probex-embedded/probex-keil-plugin) | Keil MDK（µVision 5）原生调试插件 | Windows 安装包、中英文手册与示例：支持 USB / 网络探针的 Cortex-M Flash & RAM 调试、Attach、Live Watch、Logic Analyzer 波形、Event Recorder/RTX、SWO/ITM 硬件跟踪、PC 采样与片上 ETM 指令历史回溯 |
 
 > 以太网探针固件面向 HPM5E00EVK（ENET0 + USB），仓库暂未公开；`probex-keil-plugin` 仓库提供公开文档与例程，Keil 驱动以 Windows 二进制安装包形式分发。
 
@@ -158,7 +158,7 @@
 无需推翻现有工程配置，即可在熟悉的 IDE 及主流开源调试、烧录工具中直接使用 ProbeX V2.0 探针：
 
 - [**ProbeX Debug for VS Code**](https://github.com/probex-embedded/probex-debug-vsc-plugin) — 跨平台（Windows / Linux / macOS）原生 Cortex-M & RISC-V 调试扩展，零 GDB，内置实时波形、RTT/SWO、SystemView 与受控 AI 导出
-- [**ProbeX for Keil MDK**](https://github.com/probex-embedded/probex-keil-plugin) — Windows Keil µVision 5 原生 Arm Cortex-M 调试驱动，无需 GDB Server，支持 USB/TCP、Live Watch、Logic Analyzer、EVR/RTX 与 RP2350 ETM 跟踪
+- [**ProbeX for Keil MDK**](https://github.com/probex-embedded/probex-keil-plugin) — Windows Keil µVision 5 原生 Arm Cortex-M 调试驱动，无需 GDB Server，支持 USB/TCP、Live Watch、Logic Analyzer、EVR/RTX 与片上 ETM 指令跟踪，无需外部专用 Trace 探针即可回溯真实指令执行历史
 - [**OpenOCD**](https://github.com/probex-embedded/openocd)（`probex-probe` 分支）— 预编译三端发布包，无缝接入现有 Arm / RISC-V / WCH GDB 工作流
 - [**probe-rs**](https://github.com/probex-embedded/probe-rs)（`probex-probe` 分支）— Rust 嵌入式生态原生 ProbeX 驱动与烧录支持
 - [**openFPGALoader**](https://github.com/probex-embedded/openFPGALoader)（`probex-probe` 分支）— 高速 JTAG FPGA 比特流下载、SPI NOR 烧录与 Vivado XVC
