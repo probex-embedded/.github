@@ -19,7 +19,7 @@
 
 <p align="center">
   <a href="https://github.com/probex-embedded/probex-host-tools/releases"><b>下载上位机套件</b></a> ·
-  <a href="https://github.com/probex-embedded/probex-firmware/releases"><b>下载探针固件（HPM / RP2350 / RP2040 / MCU-Link PA6）</b></a> ·
+  <a href="https://github.com/probex-embedded/probex-firmware/releases"><b>下载探针固件（HPM / RP2350 / RP2040 / MCU-Link PA6 / WCH-LinkE / CH32V317）</b></a> ·
   <a href="https://github.com/probex-embedded/probex-debug-vsc-plugin"><b>VS Code 插件</b></a> ·
   <a href="https://github.com/probex-embedded/probex-keil-plugin/releases"><b>Keil MDK 插件</b></a> ·
   <a href="https://github.com/probex-embedded/probex-insight/releases"><b>体验 ProbeX Insight</b></a> ·
@@ -83,6 +83,14 @@
       <br /><sub>Wi-Fi 20 MHz SWD：读 <b>1,028 KiB/s</b> · 写 <b>1,048 KiB/s</b> · 采样 &amp; RTT</sub>
     </td>
   </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="https://akizukidenshi.com/img/goods/3/118065.jpg" alt="WCH-LinkE" />
+      <br /><b>WCH-LinkE（CH32V305）· CH32V317</b>（USB HS / FS 自动选择）
+      <br /><sub>WCH RVSWD 最高 <b>10 MHz</b> · 4 Mbaud CDC 串口 · 固定 3.3 V · WCH-LinkE 保留原厂 IAP · CH32V317 自研 IAP</sub>
+    </td>
+    <td width="50%"></td>
+  </tr>
 </table>
 
 <sub>此外，<code>probex-firmware</code> 还原生支持板载 <b>ProbeX OB</b>（<code>HPM5100EVKRevB</code>）以及带片上 2K-LUT FPGA 硬件定频采样（<code>0.00 ns</code> 网格抖动）与免 SDK 二进制改脚的 <b>AGM AG32（<code>AG32VF303/VF407/VH407</code>）</b>。</sub>
@@ -98,6 +106,7 @@
 | **USB（全速 FS · RP2350 PIO）** | **Raspberry Pi Pico 2（`RP2350`）** | USB FS 12 Mbit/s · 独立 `BOOTSEL` UF2 拖放 | 30 元级入门；全 6 种调试协议 + UART0；30 MHz SWD **1.069 MB/s**，**250 kSa/s** 零丢包采样 |
 | **USB（全速 FS · RP2040 PIO）** | **Raspberry Pi Pico 1 / `RP2040`** | USB FS 12 Mbit/s · 独立 `BOOTSEL` UF2 拖放 | 20 元级普及板；全 6 种调试协议（0.1–25 MHz PIO）+ UART0；Core 1 `0x10` **247–285 kSa/s** 零丢包采样 |
 | **USB（全速 FS · 片上 FPGA）** | **AGM AG32**（`AG32VF303`/`VF407`/`VH407`，`L48`/`Q32`/`L100`） | USB FS · `<= 256 KiB` 单文件 `.bin`（免 AGM SDK） | RV32 + 2K-LUT 片上 FPGA 16 路排针二进制原地换脚（`ag32_pinmap.py`）；**1.02 MB/s** SWD，**200–300 kSa/s**（**0.00 ns** 硬件网格抖动） |
+| **USB（HS / FS · WCH RVSWD）** | **WCH-LinkE（`CH32V305`）· CH32V317** | 有 8 MHz HSE 时协商 HS（可回退 FS），否则为 FS · WCH-LinkE 原厂 IAP / CH32V317 自研 IAP 刷写 `.bin` | RVSWD 最高 10 MHz · 4 Mbaud CDC 串口 · 固定 3.3 V；不支持 Arm / JTAG / cJTAG / nRESET |
 | **以太网** | HPM5E00EVK（ENET0 千兆网口） | IPv4 TCP `tcp://<ip>:7799`，默认 DHCP | **50 MHz** JTAG 实测：USB **2.91 / 2.95 MB/s**（TCP **2.37 / 2.44 MB/s**）、JTAG 采样 **708 kSa/s** / cJTAG **208 kSa/s**、16 寄存器快照 **403 µs** |
 | **Wi-Fi** | ESP32-C6-DevKitC-1 | 2.4 GHz Wi-Fi 6 + TCP 7799 · BLE 配网 | 20 MHz SWD 无线实测 **读 1,028 KiB/s / 写 1,048 KiB/s**，支持定时采样与实时 RTT |
 
@@ -143,7 +152,7 @@
 
 | 仓库 | 定位 | 适合你想做什么 |
 | --- | --- | --- |
-| [**probex-firmware**](https://github.com/probex-embedded/probex-firmware) | 开源 ProbeX 协议 & 可移植 USB 探针固件 | 为 HSLink Pro / akaLink Lite & Pro / HPM53xx / **MCU-Link Base PA6** / **RP2350 (Pico 2)** / **RP2040 (Pico 1)** / **AGM AG32** 刷入固件，或移植 C11 核心到自研 MCU |
+| [**probex-firmware**](https://github.com/probex-embedded/probex-firmware) | 开源 ProbeX 协议 & 可移植 USB 探针固件 | 为 HSLink Pro / akaLink Lite & Pro / HPM53xx / **MCU-Link Base PA6** / **RP2350 (Pico 2)** / **RP2040 (Pico 1)** / **AGM AG32** / **WCH-LinkE / CH32V317** 刷入固件，或移植 C11 核心到自研 MCU |
 | [**probex-firmware-esp**](https://github.com/probex-embedded/probex-firmware-esp) | Wi-Fi 探针固件（ESP32-C6） | 无线调试与外设探针（TCP 7799），Wi-Fi SWD 实测 **1,028 / 1,048 KiB/s**，支持定时采样与 RTT |
 | [**probex-backend**](https://github.com/probex-embedded/probex-backend) | 共享 Rust / WASM 调试后端 | 13 个分层 Crate 同时支撑 Host Tools 与 Insight：多厂商 Flash 烧录、CMSIS-Pack/FLM、APv1/APv2、Flash 软断点与指令步过 |
 | [**probex-host-tools**](https://github.com/probex-embedded/probex-host-tools) | 跨平台全能上位机套件 | Desktop（USB/TCP + 全网口扫描 + 交互引脚图）、CLI、GDB Server、`probex-mcp`、`probexd` 与独立 **FPGA / SPI NOR** 烧录器 |
