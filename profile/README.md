@@ -19,7 +19,7 @@
 
 <p align="center">
   <a href="https://github.com/probex-embedded/probex-host-tools/releases"><b>Download Host Suite</b></a> ·
-  <a href="https://github.com/probex-embedded/probex-firmware/releases"><b>Download Probe Firmware (HPM / RP2350 / RP2040 / MCU-Link PA6)</b></a> ·
+  <a href="https://github.com/probex-embedded/probex-firmware/releases"><b>Download Probe Firmware (HPM / RP2350 / RP2040 / MCU-Link PA6 / WCH-LinkE / CH32V317)</b></a> ·
   <a href="https://github.com/probex-embedded/probex-debug-vsc-plugin"><b>VS Code Extension</b></a> ·
   <a href="https://github.com/probex-embedded/probex-keil-plugin/releases"><b>Keil MDK Plugin</b></a> ·
   <a href="https://github.com/probex-embedded/probex-insight/releases"><b>Try ProbeX Insight</b></a> ·
@@ -83,6 +83,14 @@
       <br /><sub>Wi-Fi 20 MHz SWD: <b>1,028 KiB/s</b> R · <b>1,048 KiB/s</b> W · Sampling &amp; RTT</sub>
     </td>
   </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="https://akizukidenshi.com/img/goods/3/118065.jpg" alt="WCH-LinkE" />
+      <br /><b>WCH-LinkE (CH32V305) · CH32V317</b> (USB HS / FS auto-select)
+      <br /><sub>WCH RVSWD up to <b>10 MHz</b> · 4 Mbaud CDC UART · Fixed 3.3 V · WCH-LinkE factory IAP · CH32V317 custom IAP</sub>
+    </td>
+    <td width="50%"></td>
+  </tr>
 </table>
 
 <sub><code>probex-firmware</code> also natively supports onboard <b>ProbeX OB</b> (<code>HPM5100EVKRevB</code>) and <b>AGM AG32 (<code>AG32VF303/VF407/VH407</code>)</b> with on-chip 2K-LUT FPGA hardware-paced sampling (<code>0.00 ns</code> grid jitter) and zero-SDK binary pin remapping.</sub>
@@ -98,6 +106,7 @@
 | **USB (Full Speed · RP2350 PIO)** | **Raspberry Pi Pico 2 (`RP2350`)** | USB FS 12 Mbit/s · standalone `BOOTSEL` UF2 | $5 entry; all 6 debug transports + UART0; 30 MHz SWD **1.069 MB/s**, **250 kSa/s** lossless PIO capture |
 | **USB (Full Speed · RP2040 PIO)** | **Raspberry Pi Pico 1 / `RP2040`** | USB FS 12 Mbit/s · standalone `BOOTSEL` UF2 | $4 ubiquitous board; all 6 debug transports (0.1–25 MHz PIO) + UART0; Core 1 `0x10` **247–285 kSa/s** lossless streaming |
 | **USB (Full Speed · On-Chip FPGA)** | **AGM AG32** (`AG32VF303` / `VF407` / `VH407`, `L48`/`Q32`/`L100`) | USB FS · single-file `<= 256 KiB` `.bin` (zero AGM SDK) | RV32 + 2K-LUT FPGA 16-pad binary pin remap (`ag32_pinmap.py`); **1.02 MB/s** SWD, **200–300 kSa/s** (`0.00 ns` HW grid jitter) |
+| **USB (HS / FS · WCH RVSWD)** | **WCH-LinkE (`CH32V305`) · CH32V317** | HS with 8 MHz HSE (FS fallback); otherwise FS · WCH-LinkE factory IAP / CH32V317 custom IAP `.bin` | RVSWD up to 10 MHz · 4 Mbaud CDC UART · fixed 3.3 V; no Arm / JTAG / cJTAG / nRESET |
 | **Ethernet** | HPM5E00EVK (ENET0 Gigabit port) | IPv4 TCP `tcp://<ip>:7799`, DHCP | **50 MHz** JTAG: **2.91 / 2.95 MB/s** USB (**2.37 / 2.44 MB/s** TCP), **708 kSa/s** JTAG / **208 kSa/s** cJTAG capture, **403 µs** 16-reg snapshot |
 | **Wi-Fi** | ESP32-C6-DevKitC-1 | 2.4 GHz Wi-Fi 6 + TCP 7799 · BLE setup | **1,028 KiB/s read / 1,048 KiB/s write** (20 MHz SWD over Wi-Fi), periodic sampling & live RTT |
 
@@ -143,7 +152,7 @@
 
 | Repository | Role | What You Can Do |
 | --- | --- | --- |
-| [**probex-firmware**](https://github.com/probex-embedded/probex-firmware) | Open ProbeX protocol & portable USB probe firmware | Flash HSLink Pro, akaLink Lite/Pro, HPM53xx, **MCU-Link Base PA6**, **RP2350 (Pico 2)**, **RP2040 (Pico 1)**, or **AGM AG32**, or port the C11 core to your own MCU |
+| [**probex-firmware**](https://github.com/probex-embedded/probex-firmware) | Open ProbeX protocol & portable USB probe firmware | Flash HSLink Pro, akaLink Lite/Pro, HPM53xx, **MCU-Link Base PA6**, **RP2350 (Pico 2)**, **RP2040 (Pico 1)**, **AGM AG32**, **WCH-LinkE / CH32V317**, or port the C11 core to your own MCU |
 | [**probex-firmware-esp**](https://github.com/probex-embedded/probex-firmware-esp) | Wi-Fi probe firmware (ESP32-C6) | Wireless debug & peripheral probe over TCP 7799 — **1,028 / 1,048 KiB/s** SWD over Wi-Fi, periodic sampling & RTT |
 | [**probex-backend**](https://github.com/probex-embedded/probex-backend) | Shared Rust / WASM debug backend | Frontend-agnostic workspace (13 crates) powering Host Tools & Insight: multi-vendor Flash loaders, CMSIS-Pack/FLM, APv1/APv2, Flash breakpoints & instruction stepping |
 | [**probex-host-tools**](https://github.com/probex-embedded/probex-host-tools) | Cross-platform all-in-one host suite | Portable Desktop (USB/TCP + multi-NIC LAN scan), CLI, GDB Server, `probex-mcp`, `probexd`, and standalone **FPGA / SPI NOR** programmers |
